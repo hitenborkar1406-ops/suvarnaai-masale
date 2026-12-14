@@ -101,3 +101,117 @@ footer a:hover{text-decoration:underline}
 .alternatives{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 20px;margin-top:6px}
 .alternatives #copy,.alternatives #share{width:auto;min-height:44px;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .letter .note{margin-top:6px}
+
+/* Navigation and local checkout */
+html{scroll-padding-top:90px}
+.mast{display:block;background:var(--paper);position:sticky;top:0;z-index:5;padding:15px 0}
+.mastInner,.navTools,.bag,.location,.subheading,.bill,.productRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.icon{height:24px;width:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.bag{color:white;background:var(--red);padding:11px 17px;border-radius:40px;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.checkout{position:relative;padding:76px 0 90px}
+#try{position:absolute;top:0}
+.checkout h2{margin-bottom:12px}
+.shipIntro{max-width:74ch;margin-bottom:34px}
+.checkoutGrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:6%;align-items:start}
+.methods{margin:0;padding:0;border:none;min-width:0}
+.checkout h3,.methods legend{font:700 1.36rem/1.25 Fraunces,Eczar,serif;letter-spacing:-.02em;margin:0;padding:0}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.choices label{cursor:pointer;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:700;min-height:102px;border-radius:14px;border:1px solid #d5ae83;background:#fffaf1;padding:14px 4px}
+.choices input{position:absolute;top:9px;right:9px;margin:0;accent-color:var(--red);width:16px;height:16px}
+.choices label:has(:checked){color:var(--red);background:#ffebc6;border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.choices label:focus-within,.checkout :is(input,textarea,summary):focus-visible{outline:3px solid #1467cc;outline-offset:2px}
+.choices .icon{height:28px;width:28px}
+.help{font-size:1rem;margin-top:14px;max-width:none;color:#735032;line-height:1.5}
+#recipient,.audience{margin-top:24px;border-top:1px solid #d3ab83;padding-top:24px}
+.subheading{flex-wrap:wrap}
+.plain{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--red);padding:4px}
+.fieldGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.fieldGrid label,.orderNote{display:grid;gap:7px;font-weight:700;align-content:start}
+.fieldGrid input,.orderNote textarea{background:#fffcf6;color:inherit;padding:12px;border:1px solid #bb936e;border-radius:9px;min-height:48px;font:400 1rem/1.45 DM,Arial,sans-serif;width:100%;min-width:0;resize:vertical}
+.fieldGrid input[aria-invalid="true"]{border:2px solid #b1210a}
+.fieldGrid small,#validation{color:#981f0b;font-size:.96rem}
+.fieldGrid small:empty{display:none}
+#addressFields{margin-top:24px}
+.full{grid-column:1/-1}
+.location{margin-top:12px;color:var(--red);justify-content:start;gap:7px;font-weight:700}
+.location .icon{width:19px}
+.audience .options{margin:14px 0 5px}
+.audience .check{justify-content:start}
+.orderNote{margin-top:12px}
+.checkout .letter{position:sticky;top:108px;background:#fffdf6;padding:clamp(18px,2.3vw,32px);box-shadow:0 9px 0 #c6894c1c}
+.letterhead{padding-bottom:14px;border-bottom:1px solid #dec2a4}
+.letterhead a{padding:8px 0}
+.productRow{justify-content:start;position:relative;margin-top:14px}
+.productRow .pouch{height:68px;transform:none;filter:none;flex:none}
+.productRow strong{margin-left:auto;white-space:nowrap}
+.productRow .itemName{font-weight:bold;min-width:0}
+.productRow small{display:block;font-weight:400;font-size:.95rem;color:#785132;margin-top:4px}
+#items:empty{display:none}
+#estimate{margin-top:18px;border-top:1px dashed #c6996b;padding-top:15px}
+.bill{font-weight:bold;font-size:1.1rem}
+.bill strong{font-size:1.4rem;color:var(--red)}
+.bill.minor{font-size:.97rem;font-weight:400;margin-top:6px}
+.bill span:nth-child(2){text-align:right}
+#messagePreview{margin:18px 0;border-bottom:1px solid #dec2a4}
+#messagePreview summary{font-size:1rem;padding:12px 0}
+#messagePreview p{font-size:1rem;overflow-wrap:anywhere;margin:4px 0 0}
+#validation{margin-bottom:14px;font-weight:700}
+.siteFoot{color:var(--paper);background:var(--ink);padding:42px 0;border:0}
+.footInner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.footInner>div{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.siteFoot .brand,.footInner strong{color:var(--honey)}
+.footInner p{font:700 1.2rem Eczar,serif}
+.siteFoot a:not(.brand){padding:5px 0}
+@media(max-width:1000px){
+ .checkoutGrid{gap:4%}
+ .mastInner{flex-wrap:wrap}
+ .mast nav{order:3;width:100%;justify-content:space-between;gap:8px}
+ .mast nav a{display:block;padding:5px 0;font-size:.96rem}
+ .mast{padding:10px 0 6px}
+ html{scroll-padding-top:130px}
+ .checkout .letter{top:132px}
+ .choices label{font-size:.95rem;padding-top:24px}
+ .choices input{top:6px;right:6px}
+}
+@media(max-width:800px){
+ .checkoutGrid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .checkout .letter{position:static}
+ .checkout{padding:54px 0}
+ .shipIntro{margin-bottom:22px;font-size:1.05rem}
+ .footInner{grid-template-columns:1fr 1fr}
+ .footInner>div:first-child{grid-column:1/-1}
+}
+@media(max-width:540px){
+ .fieldGrid,.footInner{grid-template-columns:minmax(0,1fr)}
+ .mastInner{gap:6px}
+ .mast nav{flex-wrap:wrap}
+ .mast nav a{font-size:.9rem;min-height:38px;display:flex;align-items:center}
+ .navTools,.choices{gap:6px}
+ .lang svg{display:none}
+ .lang select{margin-left:-10px;padding-left:10px;padding-right:25px}
+ .lang:after{right:11px}
+ .bag{padding:10px 12px;gap:5px}
+ .bag .icon{width:21px}
+ .checkout h2{font-size:2.15rem}
+ .checkout .kicker{justify-content:start}
+ .checkout .kicker:after{display:none}
+ .audience .options{justify-content:start}
+ .choices label{line-height:1.3}
+ .checkout .note{text-align:left}
+ .productRow .pouch{height:54px}
+ .productRow{gap:6px}
+}
+@media(max-width:370px){
+ .mast .logo{display:none}
+ .mast nav a{font-size:.87rem}
+ .mast nav{gap:5px}
+ .bag{padding:10px 9px}
+ .choices label{font-size:.88rem}
+}
+@media(max-height:750px){.checkout .letter{position:static}}
+@media(max-height:500px){.mast{position:static}html{scroll-padding-top:0}}
+
+.message{overflow-wrap:anywhere}
+.checkout .letter:has(details[open]),.checkout .letter:has(.productRow:nth-child(3)){position:static}
+.fieldGrid input,.orderNote textarea{scroll-margin-top:20px}

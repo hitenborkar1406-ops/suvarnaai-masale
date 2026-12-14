@@ -4,9 +4,17 @@ A Nagpur family garam masala project dedicated to Suvarna. The school tiffin ins
 
 ## Run the site
 
-From the root, run `python3 -m http.server 8080 --directory website` and open [the local page](http://localhost:8080). There is no build step, account system, tracking or checkout. Serve the contents of `website/` at the root of any static HTTPS host. The private review site is a separate deployment. Pushing this repository alone does not update it.
+From the root, run `python3 -m http.server 8080 --directory website` and open [the local page](http://localhost:8080). There is no build step, account system, tracking or payment processor. Serve the contents of `website/` at the root of any static HTTPS host. The private review site is a separate deployment. Pushing this repository alone does not update it.
 
 Run `node --test tests/site.test.cjs` with Node 20 or newer. Check the language menu, keyboard navigation, small screens and clipboard permissions manually after editing. The translation strings are in [site.js](website/site.js). The site prepares a message and opens it in WhatsApp for the business number. The visitor must press Send. Calling, copying and native sharing are also available. There is no automated ordering, payment or data collection.
+
+## Shipping and privacy
+
+The [shipping section](website/index.html#shipping) supports local delivery in Nagpur, pickup by arrangement and enquiries. Delivery requires a name, an Indian mobile number, a street address, a locality and a six-digit PIN code. The landmark is optional. Pickup uses only the name and mobile number. Enquiries skip both contact and address fields. Each option has separate notes. Clear details erases all three sets of notes and the recipient fields.
+
+The customer can review their message before opening WhatsApp, copying or sharing it. The website keeps the form in memory and has no customer database. Opening WhatsApp passes the draft to WhatsApp in a link. The customer still chooses whether to send it. Never commit customer details.
+
+PIN validation checks format only. Confirm coverage, charges, time, payment and the pickup point directly with customers. To publish confirmed delivery terms, edit the deliveryHelp, pickupHelp, fee and FAQ translations for all three languages in [site.js](website/site.js).
 
 ## Pack settings
 

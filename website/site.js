@@ -113,6 +113,79 @@ Object.assign(translations.hi,{
   f4:'सामग्री और एलर्जी के बारे में कैसे जानूँ?',r4:'खरीदने से पहले सामग्री की सूची माँगें। अगर आपको एलर्जी है तो पूछें कि उसी चक्की में और क्या पीसा जाता है।'
 });
 
+Object.assign(translations.en,{
+  shipping:'Shipping', shipTitle:'Shipping & pickup', review:'Continue to shipping',
+  intro:'Serving Nagpur. Choose delivery or pickup, or ask about a sample or wholesale rates without entering an address.',
+  choose:'How would you like to get your masala?', delivery:'Delivery',pickup:'Pickup',askOnly:'Enquiry only',
+  deliveryHelp:'Local delivery in Nagpur. We’ll confirm your PIN code, delivery fee and arrival time on WhatsApp before you pay.',
+  pickupHelp:'Collect in Nagpur by arrangement. We’ll share the pickup address and agree on a time with you on WhatsApp before you travel.',
+  askHelp:'Just checking prices or availability? No address or phone number is needed here.',
+  recipient:'Contact details',clearFields:'Clear details', fullName:'Full name',mobile:'Mobile number',addressTitle:'Shipping address',
+  street:'Flat or house number, building and street',area:'Area or locality',pin:'PIN code',landmark:'Landmark (optional)',city:'Nagpur, Maharashtra',
+  instructions:'Notes or special requests (optional)',buyer:'Who is this for?',summary:'Order summary',preview:'Review WhatsApp message',
+  fee:'Delivery fee',arrange:'Confirm in chat',pickupAt:'Pickup in Nagpur',byTime:'By arrangement',
+  noPacks:'Select a pack above, or ask for a sample or quote here.',sampleOnly:'Sample request',quoteOnly:'Price enquiry',
+  estimate:'We’ll confirm availability, timing, payment options and your final total on WhatsApp. Opening a chat does not place an order.',
+  privacy:'WhatsApp receives the details shown above when you open the chat. Review them and tap Send. This site does not save your address.',
+  required:'Please complete the highlighted fields.',needPack:'Choose a pack or request a sample. For a quote, select Enquiry only.',
+  nameError:'Enter your name.', mobileError:'Enter a 10-digit Indian mobile number.', streetError:'Enter your building or house number and street.',areaError:'Enter your locality.',pinError:'Enter a 6-digit PIN code.',
+  request:'I’d like to order SuvarnAai Garam Masala.',address:'Address',near:'Landmark',notes:'Notes',
+  deliveryEnd:'Please confirm availability, the delivery fee, expected arrival and final price.',pickupEnd:'Please confirm the pickup address, time and final price.',
+  support:'Customer care',chat:'Chat on WhatsApp',
+  f3:'Where do you deliver?',r3:'We currently serve Nagpur. Share your area or PIN code to check availability, timing and the fee. For pickup, we’ll send the address in chat.',
+  f5:'How do I pay?',r5:'We’ll agree on the total and payment method with you on WhatsApp. This website does not collect payments or card details.',
+  f6:'Can I change an order or report an issue?',r6:'Call us or reply in the same WhatsApp chat as soon as possible. For a damaged or incorrect pack, include a photo and the batch number if available.',
+  f7:'Who receives my details?',r7:'This website builds the message on your device. Opening WhatsApp passes the draft to WhatsApp. Tap Send to share it with SuvarnAai. If you use Copy or Share, check the recipient before sending.'
+});
+Object.assign(translations.mr,{
+  shipping:'वितरण',shipTitle:'घरपोच सेवा व पिकअप',review:'वितरणाचा पर्याय निवडा',
+  intro:'नागपूरमध्ये घरपोच सेवा किंवा स्वतः येऊन घेण्याचा पर्याय निवडा. नमुना किंवा घाऊक दर विचारण्यासाठी पत्ता आवश्यक नाही.',
+  choose:'मसाला कसा घ्यायचा आहे?',delivery:'घरपोच',pickup:'पिकअप',askOnly:'फक्त चौकशी',
+  deliveryHelp:'आम्ही तुमच्या पिन कोडवर सेवा उपलब्ध आहे का ते तपासून शुल्क व वेळ WhatsApp वर कळवू.',
+  pickupHelp:'स्वतः येऊन घेण्यासाठी नागपूरमधील पत्ता आणि वेळ आधी WhatsApp वर ठरवा.',
+  askHelp:'दर किंवा उपलब्धता विचारण्यासाठी इथे पत्ता किंवा फोन नंबर देण्याची गरज नाही.',
+  recipient:'संपर्क तपशील',clearFields:'तपशील पुसा',fullName:'पूर्ण नाव',mobile:'मोबाईल क्रमांक',addressTitle:'घरपोच वितरणाचा पत्ता',
+  street:'घर किंवा फ्लॅट क्रमांक, इमारत आणि रस्ता',area:'परिसर किंवा वस्ती',pin:'पिन कोड',landmark:'जवळची खूण (ऐच्छिक)',city:'नागपूर, महाराष्ट्र',
+  instructions:'इतर सूचना (ऐच्छिक)',buyer:'मसाला कोणासाठी हवा आहे?',summary:'ऑर्डरचा तपशील',preview:'WhatsApp संदेश तपासा',
+  fee:'घरपोच सेवेचे शुल्क',arrange:'चॅटमध्ये कळवू',pickupAt:'नागपूरमध्ये पिकअप',byTime:'वेळ ठरवून',
+  noPacks:'वर पाकीट निवडा किंवा इथे नमुना किंवा दर विचारा.',sampleOnly:'नमुन्याची विनंती',quoteOnly:'दराची चौकशी',
+  estimate:'उपलब्धता, वेळ, पैसे देण्याची पद्धत आणि अंतिम रक्कम WhatsApp वर ठरवू. फक्त चॅट उघडल्याने ऑर्डर नोंदवली जात नाही.',
+  privacy:'चॅट उघडल्यावर वरील माहिती WhatsApp कडे जाते. संदेश तपासून पाठवा. ही वेबसाइट तुमचा पत्ता जतन करत नाही.',
+  required:'कृपया दाखवलेली माहिती पूर्ण भरा.',needPack:'पाकीट निवडा किंवा नमुना मागा. दर विचारण्यासाठी ‘फक्त चौकशी’ निवडा.',
+  nameError:'कृपया नाव लिहा.',mobileError:'१० अंकी भारतीय मोबाईल क्रमांक लिहा.',streetError:'घर क्रमांक व रस्त्याचे नाव लिहा.',areaError:'परिसराचे नाव लिहा.',pinError:'६ अंकी पिन कोड लिहा.',
+  request:'मला सुवर्णाई गरम मसाला मागवायचा आहे.',address:'पत्ता',near:'जवळची खूण',notes:'सूचना',
+  deliveryEnd:'कृपया उपलब्धता, घरपोच सेवेचे शुल्क, वेळ आणि अंतिम किंमत कळवा.',pickupEnd:'कृपया पिकअपचा पत्ता, वेळ आणि अंतिम किंमत कळवा.',
+  support:'ग्राहक सेवा',chat:'WhatsApp वर बोला',
+  f3:'घरपोच सेवा कुठे उपलब्ध आहे?',r3:'सध्या आम्ही नागपूरमध्ये सेवा देतो. तुमचा परिसर किंवा पिन कोड कळवा. आम्ही वेळ आणि शुल्क सांगू. स्वतः येऊन घ्यायचे असल्यास पत्ता चॅटमध्ये पाठवू.',
+  f5:'पैसे कसे द्यायचे?',r5:'अंतिम रक्कम आणि पैसे देण्याची पद्धत WhatsApp वर ठरवू. इथे पैसे घेतले जात नाहीत किंवा कार्डची माहिती मागितली जात नाही.',
+  f6:'ऑर्डर बदलायची असल्यास किंवा काही अडचण आल्यास काय करावे?',r6:'शक्य तितक्या लवकर फोन करा किंवा त्याच WhatsApp चॅटमध्ये कळवा. चुकीचे किंवा खराब पाकीट मिळाल्यास त्याचा फोटो व उपलब्ध असल्यास बॅच क्रमांक पाठवा.',
+  f7:'माझी माहिती कोणाला मिळते?',r7:'संदेश तुमच्या उपकरणावर तयार होतो. चॅट उघडल्यावर तो WhatsApp कडे जातो. तुम्ही पाठवल्यावर तो सुवर्णाईला मिळतो. कॉपी किंवा शेअर करताना कोणाला पाठवत आहात ते तपासा.'
+});
+Object.assign(translations.hi,{
+  shipping:'डिलीवरी',shipTitle:'डिलीवरी और पिकअप',review:'डिलीवरी का विकल्प चुनें',
+  intro:'नागपुर में होम डिलीवरी या पिकअप चुनें। बिना पता दिए सैंपल या थोक भाव के बारे में भी पूछ सकते हैं।',
+  choose:'आप मसाला कैसे लेना चाहेंगे?',delivery:'डिलीवरी',pickup:'पिकअप',askOnly:'सिर्फ़ पूछताछ',
+  deliveryHelp:'आपके पिन कोड पर डिलीवरी की उपलब्धता, शुल्क और समय की पुष्टि हम भुगतान से पहले WhatsApp पर करेंगे।',
+  pickupHelp:'खुद लेने आने से पहले नागपुर में पिकअप का पता और समय WhatsApp पर तय करें।',
+  askHelp:'भाव या उपलब्धता पूछने के लिए यहाँ पता या मोबाइल नंबर देने की ज़रूरत नहीं है।',
+  recipient:'संपर्क विवरण',clearFields:'जानकारी मिटाएँ',fullName:'पूरा नाम',mobile:'मोबाइल नंबर',addressTitle:'डिलीवरी का पता',
+  street:'घर या फ़्लैट नंबर, इमारत और सड़क',area:'इलाका या मोहल्ला',pin:'पिन कोड',landmark:'पास की पहचान (वैकल्पिक)',city:'नागपुर, महाराष्ट्र',
+  instructions:'अन्य निर्देश (वैकल्पिक)',buyer:'मसाला किसके लिए है?',summary:'ऑर्डर का विवरण',preview:'WhatsApp संदेश देखें',
+  fee:'डिलीवरी शुल्क',arrange:'चैट में पुष्टि होगी',pickupAt:'नागपुर में पिकअप',byTime:'समय तय करके',
+  noPacks:'ऊपर पैकेट चुनें या यहाँ सैंपल या भाव के बारे में पूछें।',sampleOnly:'सैंपल का अनुरोध',quoteOnly:'कीमत की पूछताछ',
+  estimate:'उपलब्धता, समय, भुगतान का तरीका और अंतिम रकम WhatsApp पर तय करेंगे। सिर्फ़ चैट खोलने से ऑर्डर दर्ज नहीं होता।',
+  privacy:'चैट खोलने पर ऊपर दी गई जानकारी WhatsApp को मिलती है। संदेश जाँचकर भेजें। यह वेबसाइट आपका पता सेव नहीं करती।',
+  required:'कृपया चिह्नित जानकारी भरें।',needPack:'पैकेट चुनें या सैंपल माँगें। भाव के लिए “सिर्फ़ पूछताछ” चुनें।',
+  nameError:'अपना नाम लिखें।',mobileError:'भारत का 10 अंकों वाला मोबाइल नंबर लिखें।',streetError:'घर नंबर और सड़क का नाम लिखें।',areaError:'अपने इलाके का नाम लिखें।',pinError:'6 अंकों का पिन कोड लिखें।',
+  request:'मुझे सुवर्णाई गरम मसाला मँगवाना है।',address:'पता',near:'पास की पहचान',notes:'निर्देश',
+  deliveryEnd:'कृपया उपलब्धता, डिलीवरी शुल्क, समय और अंतिम कीमत बताइए।',pickupEnd:'कृपया पिकअप का पता, समय और अंतिम कीमत बताइए।',
+  support:'ग्राहक सेवा',chat:'WhatsApp पर बात करें',
+  f3:'डिलीवरी कहाँ होती है?',r3:'फ़िलहाल हम नागपुर में सेवा देते हैं। अपना इलाका या पिन कोड बताइए ताकि हम डिलीवरी का समय और शुल्क बता सकें। पिकअप का पता चैट में भेजेंगे।',
+  f5:'भुगतान कैसे करूँ?',r5:'अंतिम रकम और भुगतान का तरीका हम WhatsApp पर तय करेंगे। यह वेबसाइट भुगतान या कार्ड की जानकारी नहीं लेती।',
+  f6:'ऑर्डर में बदलाव या शिकायत कैसे करूँ?',r6:'जल्द से जल्द कॉल करें या उसी WhatsApp चैट में जवाब दें। गलत या क्षतिग्रस्त पैकेट के लिए फ़ोटो और उपलब्ध हो तो बैच नंबर भेजें।',
+  f7:'मेरी जानकारी किसे मिलती है?',r7:'संदेश आपके डिवाइस पर तैयार होता है। चैट खोलने पर ड्राफ़्ट WhatsApp को मिलता है। भेजने पर वह सुवर्णाई तक पहुँचता है। कॉपी या शेयर करते समय पाने वाले का नाम जाँचें।'
+});
+
 const $ = s => document.querySelector(s);
 const options = [...document.querySelectorAll('.options button')];
 const qty = packs.map(() => 0);
@@ -142,27 +215,117 @@ function pouch({grams,colour},i) {
   </svg>`;
 }
 
-function update() {
-  const lines = [t.hello[mode]];
-  let total = 0, grams = 0;
+const methods = ['delivery','pickup','ask'];
+const contactKeys = ['fullName','mobile'];
+const addressKeys = ['street','area','pin','landmark'];
+const inputs = [...contactKeys,...addressKeys,'instructions'];
+const activeKeys = () => method === 'ask' ? [] : method === 'pickup' ? contactKeys : [...contactKeys,...addressKeys];
+const readField = id => ($('#'+id).value || '').trim().replace(/\s+/g,' ');
+const digits = s => s.replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406));
+const normalizePhone = s => digits(s).replace(/[\s()-]/g,'').replace(/^(?:\+?91|0)(?=\d{10}$)/,'');
+const pinCode = () => digits(readField('pin')).replace(/\s/g,'');
+let method = 'delivery', showErrors = false, lastCart;
+const notesByMethod = {delivery:'',pickup:'',ask:''};
+function errors(){
+  const issues = {};
+  if(method === 'ask') return issues;
+  if(!/\p{L}/u.test(readField('fullName'))) issues.fullName=t.nameError;
+  if(!/^[6-9][0-9]{9}$/.test(normalizePhone(readField('mobile')))) issues.mobile=t.mobileError;
+  if(method === 'delivery'){
+    if(readField('street').length<3 || !/[\p{L}\p{N}]/u.test(readField('street'))) issues.street=t.streetError;
+    if(!/\p{L}/u.test(readField('area'))) issues.area=t.areaError;
+    if(!/^[1-9][0-9]{5}$/.test(pinCode())) issues.pin=t.pinError;
+  }
+  return issues;
+}
+function paintErrors(focus=false){
+  const issues=errors();
+  const missing = method!=='ask' && !qty.some(Boolean) && !$('#sample').checked;
+  for(const key of [...contactKeys,'street','area','pin']){
+    const error=showErrors && issues[key];
+    $('#'+key+'Error').textContent=error||'';
+    $('#'+key).setAttribute('aria-invalid',String(Boolean(error)));
+  }
+  const first=Object.keys(issues)[0];
+  $('#validation').hidden=!showErrors || !(missing||first);
+  $('#validation').textContent=missing?t.needPack:first?t.required:'';
+  if (focus && !missing && first) $('#'+first).focus();
+  return !(first || missing);
+}
+function setMethod(value){
+  notesByMethod[method]=$('#instructions').value;
+  method=value;
+  $('#instructions').value=notesByMethod[method];
+  showErrors=false;
+  update();
+}
+function details(lines){
+  const active=activeKeys();
+  methods.forEach(id=>$('#'+id).checked=method===id);
+  $('#recipient').hidden=method==='ask';
+  $('#addressFields').hidden=method!=='delivery';
+  $('#methodHelp').textContent=t[method+'Help'];
+  for(const id of [...contactKeys,...addressKeys]) $('#'+id).disabled=!active.includes(id);
+  lines.push(t[method==='ask'?'askOnly':method]);
+  if (method!=='ask'){
+    if(readField('fullName'))lines.push(t.fullName+' — '+readField('fullName'));
+    if(readField('mobile'))lines.push(t.mobile+' — +91 '+normalizePhone(readField('mobile')));
+    if(method==='delivery'){
+      lines.push(t.address+' — '+[readField('street'),readField('area'),t.city,pinCode()].filter(Boolean).join(', '));
+      if(readField('landmark'))lines.push(t.near+' — '+readField('landmark'));
+    }
+  }
+  if(readField('instructions'))lines.push(t.notes+' — '+readField('instructions'));
+  lines.push(method==='ask'?t.end:t[method+'End']);
+}
+function update(){
+  let total=0,grams=0;
+  const count=qty.reduce((sum,n)=>sum+n,0);
+  const lines=[count && method!=='ask' && mode===0 ? t.request : t.hello[mode]];
+  const cartKey=[lang,method,$('#sample').checked,...qty].join('|');
+  const rows=[];
   packs.forEach((pack,i)=>{
-    const count = qty[i];
-    $('#count'+i).textContent = count;
-    $('#minus'+i).disabled = count === 0;
-    $('#plus'+i).disabled = count >= 99;
-    if (!count) return;
-    total += pack.price*count;
-    grams += pack.grams*count;
-    lines.push(count+' × '+weight(pack.grams)+' — '+rupees(pack.price*count));
+    const n=qty[i];
+    $('#count'+i).textContent=n;
+    $('#minus'+i).disabled=n===0;
+    $('#plus'+i).disabled=n>=99;
+    if(!n)return;
+    total+=pack.price*n;
+    grams+=pack.grams*n;
+    lines.push(n+' × '+weight(pack.grams)+' — '+rupees(pack.price*n));
+    if(lastCart!==cartKey)rows.push(`<div class="productRow">${pouch(pack,'summary'+i)}
+      <div class="itemName">${t.a} ${t.b}<small>${n} × ${weight(pack.grams)} · ${rupees(pack.price)}</small></div>
+      <strong>${rupees(pack.price*n)}</strong></div>`);
   });
-  $('#cost').textContent = grams ? rupees(total)+' · '+weight(grams) : rupees(0);
-  if (grams) lines.push(t.total+' — '+rupees(total));
-  if ($('#sample').checked) lines.push(t.sampleLine);
-  lines.push(t.end);
-  $('#msg').textContent = lines.join('\n');
-  $('#whatsapp').href = 'https://wa.me/' + businessPhone + '?text=' + encodeURIComponent($('#msg').textContent);
-  $('.status').textContent = '';
+  $('#bagCount').textContent=count;
+  $('#cost').textContent=grams?rupees(total)+' · '+weight(grams):rupees(0);
+  if(grams)lines.push(t.total+' — '+rupees(total));
+  if($('#sample').checked){
+    lines.push(t.sampleLine);
+    rows.push('<div class="productRow">'+t.sampleOnly+'</div>');
+  }
+  if(!grams && !rows.length && method==='ask')rows.push('<div class="productRow">'+t.quoteOnly+'</div>');
+  if(lastCart!==cartKey){
+    $('#items').innerHTML=rows.join('');
+    lastCart=cartKey;
+  }
+  $('#subtotal').textContent=rupees(total);
+  $('#estimate').hidden=!grams;
+  $('#feeLabel').textContent=method==='pickup'?t.pickupAt:t.fee;
+  $('#feeText').textContent=method==='pickup'?t.byTime:t.arrange;
+  $('.minor').hidden=method==='ask';
+  $('#estimateInfo').textContent=grams || rows.length ? t.estimate : t.noPacks;
+  details(lines);
+  $('#msg').textContent=lines.join('\n');
+  $('.status').textContent='';
   options.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===mode)));
+  paintErrors();
+}
+function reviewDraft(){
+  showErrors=true;
+  update();
+  if(!paintErrors(true))return null;
+  return $('#msg').textContent;
 }
 function render(){
   lang = $('#language').value;
@@ -194,14 +357,32 @@ $('#number').textContent = $('#footPhone').textContent = displayPhone;
 $('#phone').href = $('#footPhone').href = 'tel:+' + businessPhone;
 $('#language').onchange=render;
 options.forEach((el,i)=>el.onclick=()=>{mode=i;update()});
-$('.bulk').onclick=()=>{mode=1;update()};
-$('.sample').onclick=()=>{$('#sample').checked=true;update()};
+$('#chat').href='https://wa.me/'+businessPhone;
+methods.forEach(id=>$('#'+id).onchange=()=>setMethod(id));
+for(const id of inputs)$('#'+id).oninput=update;
+$('#clearFields').onclick=()=>{
+  for(const id of inputs)$('#'+id).value='';
+  for(const key of methods) notesByMethod[key]='';
+  showErrors=false;
+  update();
+  $('#fullName').focus();
+};
+$('.bulk').onclick=()=>{mode=1;setMethod('ask')};
+$('.sample').onclick=()=>{$('#sample').checked=true;setMethod('ask')};
 $('#sample').onchange=update;
+$('#whatsapp').onclick=()=>{
+  const draft=reviewDraft();
+  if(!draft)return;
+  window.open('https://wa.me/'+businessPhone+'?text='+encodeURIComponent(draft),'_blank','noopener,noreferrer');
+};
 $('#copy').onclick=async()=>{
-  try {
-    await navigator.clipboard.writeText($('#msg').textContent);
+  const draft=reviewDraft();
+  if(!draft)return;
+  try{
+    await navigator.clipboard.writeText(draft);
     $('.status').textContent=t.ok;
-  } catch {
+  }catch{
+    $('#messagePreview').open=true;
     const range=document.createRange();
     range.selectNodeContents($('#msg'));
     getSelection().removeAllRanges();
@@ -211,8 +392,10 @@ $('#copy').onclick=async()=>{
 };
 $('#share').hidden=typeof navigator.share!=='function';
 $('#share').onclick=async()=>{
-  try { await navigator.share({text:$('#msg').textContent}) }
-  catch(error){if(error.name!=='AbortError')$('.status').textContent=t.fail}
+  const draft=reviewDraft();
+  if(!draft)return;
+  try{await navigator.share({text:draft})}
+  catch(error){if(error.name!=='AbortError'){$('#messagePreview').open=true;$('.status').textContent=t.fail}}
 };
 $('#sun').setAttribute('d',Array.from({length:48},(_,i)=>{
   const a=i*Math.PI/24,r=i%2?71:80;
