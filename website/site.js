@@ -1,3 +1,5 @@
+const businessPhone = '918208668789';
+const displayPhone = '+' + businessPhone.slice(0,2) + ' ' + businessPhone.slice(2,7) + ' ' + businessPhone.slice(7);
 const translations = {
   "en": {
     "place": "Homemade in Nagpur",
@@ -62,7 +64,8 @@ Object.assign(translations.en,{
   terms:'Proposed launch prices. Delivery is extra if applicable. Packaging shown is a design preview.',
   q:'What would you like to try?',intro:'Choose your kitchen or shop. We’ll confirm the price, availability and delivery options for your area in Nagpur.',
   draft:'Your message',edit:'Change packs',include:'Ask about a sample',share:'Share message',
-  note:'Send this message to the number on your card. No order or payment is made here.',
+  whatsapp:'Open in WhatsApp', call:'Call',
+  note:'Review the message and tap Send in WhatsApp. We’ll confirm availability and the final price in chat.',
   hello:['Namaste! I’d like to try SuvarnAai Garam Masala at home.','Namaste! I run a restaurant or tiffin service. Please share your bulk price per kg for SuvarnAai Garam Masala.','Namaste! I run a shop. Please share the retailer price, MRP and minimum order for SuvarnAai Garam Masala.'],
   sampleLine:'Is a sample available?', end:'Please confirm the price and pickup or delivery options in Nagpur.',
   brand:'SuvarnAai Masale',questions:'Good to know',
@@ -80,7 +83,8 @@ Object.assign(translations.mr,{
   terms:'या सुरुवातीच्या प्रस्तावित किंमती आहेत. लागू असल्यास घरपोच सेवेचे शुल्क वेगळे असेल. पाकिटाचे चित्र केवळ नमुन्यासाठी आहे.',
   q:'मसाला कुठे वापरणार आहात?',intro:'योग्य पर्याय निवडा. तुमच्या भागातील उपलब्धता, किंमत आणि घरपोच सेवेची माहिती आम्ही कळवू.',
   draft:'तुमचा संदेश',edit:'पाकिटे बदला',include:'नमुन्याबद्दल विचारा',share:'संदेश शेअर करा',
-  note:'कार्डवरील क्रमांकावर हा संदेश पाठवा. इथे ऑर्डर नोंदवली जात नाही किंवा पैसे घेतले जात नाहीत.',
+  whatsapp:'WhatsApp वर उघडा', call:'फोन करा',
+  note:'WhatsApp वर संदेश तपासून पाठवा. उपलब्धता आणि अंतिम किंमत आम्ही तिथेच कळवू.',
   hello:['नमस्कार! मला घरी सुवर्णाई गरम मसाला वापरून बघायचा आहे.','नमस्कार! आमच्या खानावळीसाठी सुवर्णाई गरम मसाल्याचा घाऊक दर प्रति किलो किती आहे?','नमस्कार! माझं दुकान आहे. कृपया सुवर्णाई गरम मसाल्याची छापील किंमत, दुकानदाराचा दर आणि किमान किती पाकिटे घ्यावी लागतील ते सांगा.'],
   sampleLine:'नमुना मिळेल का?',end:'कृपया किंमत, नागपुरात मसाला कुठे मिळेल आणि घरपोच सेवेची माहिती कळवा.',
   brand:'सुवर्णाई मसाले',questions:'नेहमीचे प्रश्न',
@@ -98,7 +102,8 @@ Object.assign(translations.hi,{
   terms:'ये प्रस्तावित शुरुआती कीमतें हैं। डिलीवरी शुल्क लागू होने पर अलग से लगेगा। पैकेट का डिज़ाइन केवल उदाहरण है।',
   q:'आप मसाला कहाँ आज़माएँगे?',intro:'सही विकल्प चुनें। हम आपके इलाके में उपलब्धता, कीमत और डिलीवरी की जानकारी देंगे।',
   draft:'आपका संदेश',edit:'पैक बदलें',include:'सैंपल के बारे में पूछें',share:'संदेश शेयर करें',
-  note:'यह संदेश कार्ड पर दिए नंबर पर भेजें। यहाँ कोई ऑर्डर दर्ज नहीं होता और पैसे नहीं लिए जाते।',
+  whatsapp:'WhatsApp पर खोलें', call:'कॉल करें',
+  note:'WhatsApp में संदेश जाँचकर भेजें। हम वहीं उपलब्धता और अंतिम कीमत की पुष्टि करेंगे।',
   hello:['नमस्ते! मुझे घर के लिए सुवर्णाई गरम मसाला आज़माना है।','नमस्ते! मैं रेस्तराँ या टिफ़िन सेवा चलाता हूँ। कृपया सुवर्णाई गरम मसाले का थोक भाव प्रति किलो बताइए।','नमस्ते! मेरी दुकान है। कृपया सुवर्णाई गरम मसाले की एमआरपी, दुकानदार के लिए भाव और न्यूनतम ऑर्डर बताइए।'],
   sampleLine:'सैंपल मिल सकता है?',end:'कृपया कीमत और नागपुर में पिकअप या डिलीवरी के विकल्प बताइए।',
   brand:'सुवर्णाई मसाले',questions:'अक्सर पूछे जाने वाले सवाल',
@@ -155,6 +160,7 @@ function update() {
   if ($('#sample').checked) lines.push(t.sampleLine);
   lines.push(t.end);
   $('#msg').textContent = lines.join('\n');
+  $('#whatsapp').href = 'https://wa.me/' + businessPhone + '?text=' + encodeURIComponent($('#msg').textContent);
   $('.status').textContent = '';
   options.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===mode)));
 }
@@ -184,6 +190,8 @@ function render(){
   });
   update();
 }
+$('#number').textContent = $('#footPhone').textContent = displayPhone;
+$('#phone').href = $('#footPhone').href = 'tel:+' + businessPhone;
 $('#language').onchange=render;
 options.forEach((el,i)=>el.onclick=()=>{mode=i;update()});
 $('.bulk').onclick=()=>{mode=1;update()};

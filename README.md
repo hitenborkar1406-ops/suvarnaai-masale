@@ -6,7 +6,7 @@ A Nagpur family garam masala project dedicated to Suvarna. The school tiffin ins
 
 From the root, run `python3 -m http.server 8080 --directory website` and open [the local page](http://localhost:8080). There is no build step, account system, tracking or checkout. Serve the contents of `website/` at the root of any static HTTPS host. The private review site is a separate deployment. Pushing this repository alone does not update it.
 
-Run `node --test tests/site.test.cjs` with Node 20 or newer. Check the language menu, keyboard navigation, small screens and clipboard permissions manually after editing. The translation strings are in [site.js](website/site.js). The site prepares a message that visitors can copy or share through their phone. They choose the recipient. There is no automated ordering, payment or data collection.
+Run `node --test tests/site.test.cjs` with Node 20 or newer. Check the language menu, keyboard navigation, small screens and clipboard permissions manually after editing. The translation strings are in [site.js](website/site.js). The site prepares a message and opens it in WhatsApp for the business number. The visitor must press Send. Calling, copying and native sharing are also available. There is no automated ordering, payment or data collection.
 
 ## Pack settings
 
@@ -18,9 +18,9 @@ The sample checkbox works even with no packs selected. Test a home enquiry, a re
 
 - Get Suvarna’s agreement on the brand, look up similar marks, and verify food and packaging obligations in the [Nagpur launch guide](guide/Nagpur-Launch-Guide.pdf).
 - Replace the illustrative AI-generated food photos with a photo of the actual blend. Verify any claims, pack details and instructions. The bundled fonts have licence files in the website folder.
-- Enter the business number in a private copy of the [fillable card](print/SuvarnAai-Card.pdf). Print at actual size, 3.5 by 2 inches. Only add a customer QR code after a public destination is ready and tested.
+- The [business card](print/SuvarnAai-Card.pdf) links to the same WhatsApp chat as the store. Print at actual size, 3.5 by 2 inches. Test the QR code on your own phone before printing in bulk.
 - Keep formula weights, customer information, bank details, identification records and filled logs outside the repository. Blank field sheets can be printed from the guide.
 
 ## Rebuild print materials
 
-Run `python3 -m pip install reportlab pillow fonttools` with RAQM and WebP support in Pillow. Put the static fonts under a directory set by `FONT_ROOT`. The files are `dm-sans/DMSans_400Regular.ttf`, `dm-sans/DMSans_700Bold.ttf`, `fraunces/Fraunces_700Bold.ttf` and `eczar/Eczar_700Bold.ttf`. Then run `python3 tools/printkit.py` from the project root. Rebuilding regenerates a blank phone field.
+Run `python3 -m pip install reportlab pillow fonttools` with RAQM and WebP support in Pillow. Put the static fonts under a directory set by `FONT_ROOT`. The files are `dm-sans/DMSans_400Regular.ttf`, `dm-sans/DMSans_700Bold.ttf`, `fraunces/Fraunces_700Bold.ttf` and `eczar/Eczar_700Bold.ttf`. Then run `python3 tools/printkit.py` from the project root. Rebuilding uses the public businessPhone value from website/site.js for the printed phone number and WhatsApp QR code. Use country code 91 followed by 10 digits.

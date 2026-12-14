@@ -91,3 +91,13 @@ footer a:hover{text-decoration:underline}
 }
 @media(max-width:380px){.lang svg{display:none}.lang select{margin-left:-10px;padding-left:12px}.hero .actions{flex-direction:column}.counter{gap:2px}.info{padding-left:10px}.brand .logo{width:31px}.brand{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){.pouch{transition:none}}
+
+/* Keep calling and messaging usable even when Web Share is unavailable. */
+#whatsapp,.letter .phone{display:flex;width:100%;justify-content:center;text-align:center}
+#whatsapp{background:#106442}
+.phone{color:var(--red);font-weight:bold}
+.letter .phone{gap:.45em;flex-wrap:wrap;align-items:center;min-height:48px;margin-top:10px;padding:10px 6px;border:1px solid #c89477;border-radius:24px}
+#number{white-space:nowrap}
+.alternatives{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.alternatives #copy,.alternatives #share{width:auto;min-height:44px;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.letter .note{margin-top:6px}

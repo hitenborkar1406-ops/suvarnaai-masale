@@ -59,3 +59,26 @@ test('Samples are optional and do not require any packs',()=>{
   assert.match(n['#msg'].textContent,/per kg/);
   assert.doesNotMatch(n['#msg'].textContent,/₹/);
 });
+test('Call links and WhatsApp drafts match the public contact in every language',()=>{
+  const {nodes:n,options}=load();
+  for(const key of ['#phone','#footPhone'])assert.equal(n[key].href,'tel:+918208668789');
+  assert.equal(n['#number'].textContent,'+91 82086 68789');
+  const checkDraft=()=>{
+    const url=new URL(n['#whatsapp'].href);
+    assert.equal(url.origin+url.pathname,'https://wa.me/918208668789');
+    assert.equal(url.searchParams.get('text'),n['#msg'].textContent);
+  };
+  checkDraft();
+  n['#plus0'].onclick(); n['#plus0'].onclick(); n['#plus2'].onclick();
+  for (const lang of ['en','mr','hi']){
+    n['#language'].value=lang; n['#language'].onchange();
+    for(const option of options){
+      option.onclick();
+      for(const checked of [true,false]){
+        n['#sample'].checked=checked; n['#sample'].onchange();
+        checkDraft();
+        assert.match(n['#msg'].textContent,/₹400/);
+      }
+    }
+  }
+});

@@ -68,8 +68,11 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
   <div class="letter">
     <div class="letterhead"><strong data-i="draft"></strong><a href="#prices" data-i="edit"></a></div>
     <p class="message" id="msg" aria-live="polite"></p>
-    <button class="cta" id="copy" data-i="copy"></button>
-    <button id="share" data-i="share" hidden></button>
+    <a class="cta" id="whatsapp" target="_blank" rel="noopener noreferrer" data-i="whatsapp"></a>
+    <a class="phone" id="phone"><span data-i="call"></span> <span id="number"></span></a>
+    <div class="alternatives">
+    <button id="copy" data-i="copy"></button>
+    <button id="share" data-i="share" hidden></button></div>
     <p class="note" data-i="note"></p><p class="status" role="status"></p>
   </div>
 </section>
@@ -88,5 +91,5 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
     <details><summary data-i="f4"></summary><p data-i="r4"></p></details>
   </div>
 </section></main>
-<footer class="wrap"><strong>SuvarnAai Masale</strong><a href="#prices" data-i="prices"></a><a href="#try" data-i="contact"></a><span lang="mr">सुवर्णाई मसाले · नागपूर</span></footer>
+<footer class="wrap"><strong>SuvarnAai Masale</strong><a href="#prices" data-i="prices"></a><a href="#try" data-i="contact"></a><a class="phone" id="footPhone"></a><span lang="mr">सुवर्णाई मसाले · नागपूर</span></footer>
 <script src="site.js"></script></body></html>

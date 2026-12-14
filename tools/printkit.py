@@ -1,6 +1,8 @@
 """Build both PDFs from the repo root with Python, ReportLab, FontTools and Pillow with RAQM.
-Install static fonts as in README.md. No phone number is stored in the project."""
+Install static fonts as in README.md. The business number comes from the website."""
 from reportlab.pdfgen.canvas import Canvas
+from reportlab import rl_config
+rl_config.useA85 = 0
 from reportlab.lib.colors import HexColor as C
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics as fm
@@ -9,6 +11,10 @@ from reportlab.lib.utils import ImageReader
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 from io import BytesIO
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics import renderPDF
+import re
 import os
 F=Path(os.getenv("FONT_ROOT","/usr/share/fonts/truetype/artifacts"))
 for k,p in [('d','dm-sans/DMSans_400Regular'),('b','dm-sans/DMSans_700Bold'),('f','fraunces/Fraunces_700Bold')]:
@@ -26,12 +32,16 @@ def txt(x,y,t,sz=11,ft='d',col=brown):
     c.setFillColor(C(col));c.setFont(ft,sz);c.drawString(x,y,t)
 def rule(x,y,w,col=line):
     c.setStrokeColor(C(col));c.setLineWidth(.65);c.line(x,y,x+w,y)
+phone = re.search(r"const businessPhone = '(91[0-9]{10})'",Path('website/site.js').read_text()).group(1)
+chat = 'https://wa.me/' + phone
 c=Canvas('print/SuvarnAai-Card.pdf',pagesize=(252,144))
 c.setTitle('SuvarnAai Masale | Nagpur | 3.5 x 2 inch card')
 rect(0,0,252,144,cream)
 c.saveState()
 p=c.beginPath();p.moveTo(166,0);p.lineTo(166,92);p.curveTo(166,125,195,144,226,144);p.lineTo(252,144);p.lineTo(252,0);p.close()
-c.clipPath(p,stroke=0);c.drawImage(ImageReader('website/masala.webp'),134,-4,150,150);c.restoreState()
+photo=BytesIO()
+Image.open('website/masala.webp').convert('RGB').save(photo,format='JPEG',quality=90)
+c.clipPath(p,stroke=0);c.drawImage(ImageReader(photo),134,-4,150,150);c.restoreState()
 txt(11,116,'SuvarnAai',22,'f',red)
 txt(12,103,'M A S A L E     /     N A G P U R',7.8,'b',red)
 im,w,h=dev('आईच्या हातची सोनेरी चव',10);c.drawImage(im,11,83,w,h,mask='auto')
@@ -39,8 +49,15 @@ rule(12,75,140)
 txt(11,59,'Homemade Garam Masala',10.6,'b')
 txt(11,46,'Samples for homes, kitchens & shops',8.3)
 txt(11,30,'CALL OR WHATSAPP',7.7,'b',red)
-c.acroForm.textfield(name='BusinessPhone',tooltip='Business phone or WhatsApp number',x=11,y=10,width=141,height=17,fontName='Helvetica-Bold',fontSize=11,textColor=C(brown),fillColor=C(cream),borderWidth=0,maxlen=20,annotationFlags='print')
-rule(11,9.5,141,red)
+txt(11,12,f'+91 {phone[2:7]} {phone[7:]}',13,'b')
+c.linkURL('tel:+'+phone,(10,7,153,27),relative=0)
+rect(177,9,66,77,'#ffffff')
+qr=QrCodeWidget(chat,barWidth=66,barHeight=66,barLevel='M',barBorder=4)
+drawing=Drawing(66,66)
+drawing.add(qr)
+renderPDF.draw(drawing,c,177,20)
+txt(185,13,'WHATSAPP',7.9,'b',red)
+c.linkURL(chat,(177,9,243,86),relative=0)
 c.showPage();c.save()
 W,H=A4
 c=Canvas('guide/Nagpur-Launch-Guide.pdf',pagesize=A4)
