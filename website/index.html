@@ -24,22 +24,69 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 @media(max-width:900px){nav a{display:none}.wrap{width:90%}.actions{gap:15px}.cta{padding:14px 21px}.hero{gap:4%}.lead{font-size:1.07rem}h1{font-size:clamp(4.3rem,10vw,6rem)}}
 @media(max-width:720px){header{padding:14px 0}.brand{gap:6px}.brand small{font-size:.66rem}.logo{width:37px;height:37px}.lang{padding-left:10px;gap:4px}.lang select{padding-left:34px;margin-left:-34px;font-size:1rem}.hero,.split{grid-template-columns:1fr;gap:32px}.hero{text-align:center;padding:34px 0 50px}.lead{margin:auto}.kicker,.actions{justify-content:center}.kicker{font-size:.78rem}.kicker:before,.kicker:after{content:'';height:1px;width:24px;background:currentColor}h1{font-size:clamp(2.5rem,11.2vw,5rem);margin:19px 0 12px}h1 span{display:inline}.actions{margin-top:21px;gap:16px}.storylink{font-size:1rem}.cta{font-size:1rem}.motto{margin-top:0}.hero figure{width:94%;max-width:440px;margin:6px auto 0}.hero img{aspect-ratio:1.2;border-radius:50% 50% 4px 4px;outline-offset:5px}#story{padding:46px 0 55px}.split{padding:62px 0 42px}.split h2,.split .intro{text-align:center}.options{justify-content:center}.options button{padding:10px 13px}.split .cta{width:100%}.note,.status{text-align:center}footer{justify-content:center}html:not([lang=en]) h1{font-size:14vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
+</style><link rel="stylesheet" href="shop.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dabba" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M22 15v-3a10 8 0 0 1 20 0v3M9 21q0-6 8-6h30q8 0 8 6v31q0 7-8 7H17q-8 0-8-7Z"/><path d="M6 23h52M10 35h44M10 47h44M15 23v29m34-29v29"/><path d="m32 25 2 3 4 1-4 1-2 3-2-3-4-1 4-1z" fill="currentColor" stroke="none"/></g></symbol></svg>
 <header class="wrap"><a href="#" class="brand"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><span>SuvarnAai<small>Masale</small></span></a>
-<nav><a href="#story" data-i="story"></a><a href="#try" data-i="ask"></a>
+<nav><a href="#prices" data-i="prices"></a><a href="#story" data-i="story"></a><a href="#faq" data-i="faq"></a><a class="navask" href="#try" data-i="contact"></a>
 <label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Language / भाषा"><option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिन्दी</option></select></label></nav></header>
 <main><section class="wrap hero"><div>
 <div class="kicker" data-i="place"></div>
 <h1><span data-i="a"></span> <span data-i="b"></span></h1>
 <div class="motto" lang="mr">आईच्या हातची सोनेरी चव</div>
 <p class="lead" data-i="lead"></p>
-<div class="actions"><a class="cta" href="#try" data-i="ask"></a><a class="storylink" href="#story" data-i="story"></a></div></div>
+<div class="actions">
+  <a class="cta" href="#prices"><span data-i="view"></span><span id="from"></span></a>
+  <a class="storylink sample" href="#try" data-i="ask"></a></div>
+  <a class="bulk" href="#try" data-i="bulk"></a></div>
 <figure><img src="masala.webp" alt="Garam masala in a brass bowl beside a school tiffin" fetchpriority="high">
 <svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><path id="sun" fill="#ffc44b"/><circle cx="80" cy="80" r="65" fill="none" stroke="currentColor"/><defs><path id="top" d="M27 80a53 53 0 0 1 106 0"/><path id="bot" d="M23 80a57 57 0 0 0 114 0"/></defs><text><textPath href="#top" startOffset="50%" text-anchor="middle">NAGPUR</textPath></text><text class="center" x="80" y="90" text-anchor="middle">सुवर्णाई</text><text><textPath href="#bot" startOffset="50%" text-anchor="middle">MASALE</textPath></text><circle cx="28" cy="80" r="3"/><circle cx="132" cy="80" r="3"/></svg></figure></section>
-<section id="story"><div class="wrap"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><h2 data-i="title"></h2><p data-i="body"></p></div></section>
-<section class="wrap split" id="try"><div><div class="kicker" data-i="local"></div><h2 data-i="q"></h2><p class="intro" data-i="intro"></p></div><div><div class="options"><button data-i="home"></button><button data-i="food"></button><button data-i="shop"></button></div>
-<p class="message" id="msg" aria-live="polite"></p><button class="cta" id="copy" data-i="copy"></button><p class="note" data-i="note"></p><p class="status" role="status"></p></div></section></main>
-<footer class="wrap"><strong>SuvarnAai Masale</strong><span lang="mr">सुवर्णाई मसाले · नागपूर</span></footer>
+<section id="prices" class="band">
+  <div class="wrap">
+    <h2 data-i="prices"></h2>
+    <p data-i="sub"></p>
+    <div id="packs"></div>
+    <div class="summary">
+      <div><span data-i="total"></span><strong id="cost" aria-live="polite"></strong></div>
+      <a href="#try" class="cta" data-i="review"></a>
+    </div>
+    <p class="fine" data-i="terms"></p>
+  </div>
+</section>
+<section class="wrap split" id="try">
+  <div>
+    <div class="kicker" data-i="local"></div>
+    <h2 data-i="q"></h2>
+    <p class="intro" data-i="intro"></p>
+    <div class="options">
+      <button data-i="home"></button>
+      <button data-i="food"></button>
+      <button data-i="shop"></button>
+    </div>
+    <label class="check"><input id="sample" type="checkbox" checked><span data-i="include"></span></label>
+  </div>
+  <div class="letter">
+    <div class="letterhead"><strong data-i="draft"></strong><a href="#prices" data-i="edit"></a></div>
+    <p class="message" id="msg" aria-live="polite"></p>
+    <button class="cta" id="copy" data-i="copy"></button>
+    <button id="share" data-i="share" hidden></button>
+    <p class="note" data-i="note"></p><p class="status" role="status"></p>
+  </div>
+</section>
+<section id="story" class="band">
+  <div class="wrap">
+    <img src="tiffin.webp" alt="" width="1040" height="693" loading="lazy">
+    <div><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><h2 data-i="title"></h2><p data-i="body"></p></div>
+  </div>
+</section>
+<section id="faq" class="wrap split">
+  <div><div class="kicker" data-i="brand"></div><h2 data-i="questions"></h2></div>
+  <div>
+    <details><summary data-i="f1"></summary><p data-i="r1"></p></details>
+    <details><summary data-i="f2"></summary><p data-i="r2"></p></details>
+    <details><summary data-i="f3"></summary><p data-i="r3"></p></details>
+    <details><summary data-i="f4"></summary><p data-i="r4"></p></details>
+  </div>
+</section></main>
+<footer class="wrap"><strong>SuvarnAai Masale</strong><a href="#prices" data-i="prices"></a><a href="#try" data-i="contact"></a><span lang="mr">सुवर्णाई मसाले · नागपूर</span></footer>
 <script src="site.js"></script></body></html>

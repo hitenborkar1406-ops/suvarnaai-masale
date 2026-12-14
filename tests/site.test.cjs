@@ -4,16 +4,21 @@ const fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync('website/index.html','utf8');
 const js=fs.readFileSync('website/site.js','utf8');
 test('All web assets resolve locally',()=>{
+  assert.ok(fs.existsSync('website/shop.css'));
   for(const [,path] of html.matchAll(/(?:src="|url\()([^")]+)/g))
     assert.ok(fs.existsSync('website/'+path),path);
 });
-test('All nine enquiry combinations render and copy unique messages',async()=>{
+function load(){
   const fields=[...html.matchAll(/data-i="(\w+)"/g)].map(([,i])=>({dataset:{i}}));
   const options=['home','food','shop'].map(()=>({setAttribute(k,v){this[k]=v}}));
   const nodes={'#language':{value:'en'},'#sun':{setAttribute(){}},'#msg':{},'#copy':{},'.status':{}};
-  const document={documentElement:{},querySelector:s=>nodes[s],querySelectorAll:s=>s==='[data-i]'?fields:options};
+  const document={documentElement:{},querySelector:s=>nodes[s]??=(s==='#sample'?{checked:true}:{}),querySelectorAll:s=>s==='[data-i]'?fields:options};
   let stored;const navigator={clipboard:{writeText:async text=>{stored=text}}};
   vm.runInNewContext(js,{document,navigator});
+  return {nodes,fields,document,options,read:()=>stored};
+}
+test('All nine enquiry combinations render and copy unique messages',async()=>{
+  const {nodes,fields,document,options,read}=load();
   const samples=new Set();
   for(const lang of ['en','hi','mr']){
     nodes['#language'].value=lang;nodes['#language'].onchange();
@@ -22,9 +27,35 @@ test('All nine enquiry combinations render and copy unique messages',async()=>{
     for(const option of options){
       option.onclick();assert.equal(option['aria-pressed'],'true');
       assert.equal(options.filter(o=>o['aria-pressed']==='true').length,1);
-      await nodes['#copy'].onclick();assert.equal(stored,nodes['#msg'].textContent);
-      samples.add(stored);
+      await nodes['#copy'].onclick();assert.equal(read(),nodes['#msg'].textContent);
+      samples.add(read());
     }
   }
   assert.equal(samples.size,9);
+});
+test('Mixed pack totals stay accurate across language changes and removals',()=>{
+  const {nodes:n}=load();
+  assert.equal(n['#cost'].textContent,'₹0');
+  assert.equal(n['#minus0'].disabled,true);
+  n['#plus0'].onclick(); n['#plus1'].onclick(); n['#plus2'].onclick();
+  assert.equal(n['#cost'].textContent,'₹455 · 400 g');
+  assert.match(n['#packs'].innerHTML,/₹108 per 100 g/);
+  n['#language'].value='mr'; n['#language'].onchange();
+  assert.equal(n['#cost'].textContent,'₹455 · 400 ग्रॅम');
+  n['#minus1'].onclick(); n['#minus1'].onclick();
+  assert.equal(n['#cost'].textContent,'₹335 · 300 ग्रॅम');
+  assert.doesNotMatch(n['#msg'].textContent,/100 ग्रॅम/);
+  n['#language'].value='hi'; n['#language'].onchange();
+  assert.match(n['#msg'].textContent,/अनुमानित रकम — ₹335/);
+});
+test('Samples are optional and do not require any packs',()=>{
+  const {nodes:n,options}=load();
+  n['#sample'].checked=false; n['#sample'].onchange();
+  assert.doesNotMatch(n['#msg'].textContent,/sample/);
+  n['.sample'].onclick();
+  assert.match(n['#msg'].textContent,/sample/);
+  n['.bulk'].onclick();
+  assert.equal(options[1]['aria-pressed'],'true');
+  assert.match(n['#msg'].textContent,/per kg/);
+  assert.doesNotMatch(n['#msg'].textContent,/₹/);
 });
