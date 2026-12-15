@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SuvarnAai Masale · Garam Masala from Nagpur</title>
-<meta name="description" content="Explore SuvarnAai homemade garam masala. Compare pack sizes, request a sample, and arrange delivery or pickup in Nagpur over WhatsApp.">
+<meta name="description" content="Explore SuvarnAai homemade garam masala in 50 g, 100 g and 250 g packs. Ask about samples, pickup and local delivery in Nagpur on WhatsApp.">
+<meta name="theme-color" content="#fff6df">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SuvarnAai Masale · Homemade garam masala from Nagpur">
+<meta property="og:description" content="From Suvarna’s kitchen to your tiffin. Compare three pack sizes and ask about samples or pickup in Nagpur.">
+<link rel="icon" href="dabba.svg" type="image/svg+xml">
+<link rel="preload" href="Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
+<script defer src="site.js"></script>
 <style>
 @font-face{font-family:Fraunces;src:url(Fraunces_700Bold.woff);font-weight:700;font-display:swap}
 @font-face{font-family:Fraunces;src:url(Fraunces_400Regular_Italic.woff);font-style:italic;font-display:swap}
@@ -25,37 +32,50 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 @media(max-width:720px){header{padding:14px 0}.brand{gap:6px}.brand small{font-size:.66rem}.logo{width:37px;height:37px}.lang{padding-left:10px;gap:4px}.lang select{padding-left:34px;margin-left:-34px;font-size:1rem}.hero,.split{grid-template-columns:1fr;gap:32px}.hero{text-align:center;padding:34px 0 50px}.lead{margin:auto}.kicker,.actions{justify-content:center}.kicker{font-size:.78rem}.kicker:before,.kicker:after{content:'';height:1px;width:24px;background:currentColor}h1{font-size:clamp(2.5rem,11.2vw,5rem);margin:19px 0 12px}h1 span{display:inline}.actions{margin-top:21px;gap:16px}.storylink{font-size:1rem}.cta{font-size:1rem}.motto{margin-top:0}.hero figure{width:94%;max-width:440px;margin:6px auto 0}.hero img{aspect-ratio:1.2;border-radius:50% 50% 4px 4px;outline-offset:5px}#story{padding:46px 0 55px}.split{padding:62px 0 42px}.split h2,.split .intro{text-align:center}.options{justify-content:center}.options button{padding:10px 13px}.split .cta{width:100%}.note,.status{text-align:center}footer{justify-content:center}html:not([lang=en]) h1{font-size:14vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><link rel="stylesheet" href="shop.css"></head>
-<body>
+<body class="loading">
+<a href="#prices" class="skip" data-i="view">View packs</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dabba" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M22 15v-3a10 8 0 0 1 20 0v3M9 21q0-6 8-6h30q8 0 8 6v31q0 7-8 7H17q-8 0-8-7Z"/><path d="M6 23h52M10 35h44M10 47h44M15 23v29m34-29v29"/><path d="m32 25 2 3 4 1-4 1-2 3-2-3-4-1 4-1z" fill="currentColor" stroke="none"/></g></symbol></svg>
 <header class="mast"><div class="wrap mastInner"><a href="#" class="brand"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><span>SuvarnAai<small>Masale</small></span></a>
 <nav><a href="#prices" data-i="prices"></a><a href="#shipping" data-i="shipping"></a><a href="#story" data-i="story"></a><a href="#faq" data-i="faq"></a></nav>
-<div class="navTools"><label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Language / भाषा"><option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिन्दी</option></select></label>
-<a href="#review" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" data-i="summary"></span><span id="bagCount" aria-live="polite">0</span></a>
+<div class="navTools"><label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Language / भाषा"><option lang="en" value="en">English</option><option lang="mr" value="mr">मराठी</option><option lang="hi" value="hi">हिन्दी</option></select></label>
+<a href="#review" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" id="bagLabel"></span><span id="bagCount" aria-live="polite">0</span></a>
 </div></div></header>
 <main><section class="wrap hero"><div>
-<div class="kicker" data-i="place"></div>
-<h1><span data-i="a"></span> <span data-i="b"></span></h1>
+<div class="kicker" data-i="place">Homemade in Nagpur</div>
+<h1><span data-i="a">Garam</span> <span data-i="b">Masala</span></h1>
 <div class="motto" lang="mr">आईच्या हातची सोनेरी चव</div>
-<p class="lead" data-i="lead"></p>
+<p class="lead" data-i="lead">The garam masala my friends loved in my school tiffin, made by my mum Suvarna in Nagpur.</p>
+<p class="packLine" id="packLine">One blend · 50 g · 100 g · 250 g</p>
+<div class="fallback">
+  <p>For prices, samples and pickup in Nagpur</p>
+  <p><a href="tel:+918208668789">+91 82086 68789</a> · <a href="https://wa.me/918208668789">WhatsApp</a></p>
+</div>
 <div class="actions">
   <a class="cta" href="#prices"><span data-i="view"></span><span id="from"></span></a>
-  <a class="storylink sample" href="#shipping" data-i="ask"></a></div>
-  <a class="bulk" href="#shipping" data-i="bulk"></a></div>
-<figure><img src="masala.webp" alt="Garam masala in a brass bowl beside a school tiffin" fetchpriority="high">
-<svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><path id="sun" fill="#ffc44b"/><circle cx="80" cy="80" r="65" fill="none" stroke="currentColor"/><defs><path id="top" d="M27 80a53 53 0 0 1 106 0"/><path id="bot" d="M23 80a57 57 0 0 0 114 0"/></defs><text><textPath href="#top" startOffset="50%" text-anchor="middle">NAGPUR</textPath></text><text class="center" x="80" y="90" text-anchor="middle">सुवर्णाई</text><text><textPath href="#bot" startOffset="50%" text-anchor="middle">MASALE</textPath></text><circle cx="28" cy="80" r="3"/><circle cx="132" cy="80" r="3"/></svg></figure></section>
-<section id="prices" class="band">
+  </div>
+  <div class="quick"><a class="sample" href="#shipping" data-i="ask"></a>
+  <a class="bulk" href="#shipping" data-i="bulk"></a></div></div>
+<figure><img src="masala.webp" srcset="masala-720.webp 720w, masala.webp 1254w"
+  sizes="(max-width: 720px) min(85vw, 440px), min(42vw, 580px)" width="1254" height="1254"
+  alt="Garam masala in a brass bowl beside a school tiffin" fetchpriority="high">
+<svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><path id="sun" fill="#ffc44b"/><circle cx="80" cy="80" r="65" fill="none" stroke="currentColor"/><defs><path id="top" d="M27 80a53 53 0 0 1 106 0"/><path id="bot" d="M23 80a57 57 0 0 0 114 0"/></defs><text><textPath href="#top" startOffset="50%" text-anchor="middle">NAGPUR</textPath></text><text class="center" x="80" y="90" text-anchor="middle">सुवर्णाई</text><text><textPath href="#bot" startOffset="50%" text-anchor="middle">MASALE</textPath></text><circle cx="28" cy="80" r="3"/><circle cx="132" cy="80" r="3"/></svg><figcaption data-i="illustration">AI illustration · Product appearance may vary</figcaption></figure></section>
+<section id="prices" class="band" tabindex="-1" aria-labelledby="priceHeading">
   <div class="wrap">
-    <h2 data-i="prices"></h2>
+    <h2 id="priceHeading" data-i="prices"></h2>
     <p data-i="sub"></p>
     <div id="packs"></div>
+    <div class="saving" id="saving" hidden>
+      <span id="suggestion" aria-live="polite"></span>
+      <button type="button" id="swap"></button>
+    </div>
     <div class="summary">
       <div><span data-i="total"></span><strong id="cost" aria-live="polite"></strong></div>
-      <a href="#shipping" class="cta" data-i="review"></a>
+      <a href="#shipping" class="cta" id="continue"></a>
     </div>
     <p class="fine" data-i="terms"></p>
   </div>
 </section>
-<section class="wrap checkout" id="shipping" aria-labelledby="shippingHeading">
+<section class="wrap checkout" id="shipping" tabindex="-1" aria-labelledby="shippingHeading">
   <div id="try"></div>
   <div class="kicker" data-i="local"></div>
   <h2 id="shippingHeading" data-i="shipTitle"></h2>
@@ -65,20 +85,20 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
       <fieldset class="methods">
         <legend data-i="choose"></legend>
         <div class="choices">
-          <label><input type="radio" name="method" value="delivery" id="delivery" checked>
+          <label><input type="radio" name="method" value="delivery" id="delivery">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h12v12H8m-6 0h2m10-9h4l4 5v4h-2m-4 0h-2m1-4h7"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg>
             <span data-i="delivery"></span></label>
           <label><input type="radio" name="method" value="pickup" id="pickup">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
             <span data-i="pickup"></span></label>
-          <label><input type="radio" name="method" value="ask" id="ask">
+          <label><input type="radio" name="method" value="ask" id="ask" checked>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-9l-6 4v-5a5 5 0 0 1-1-3V8a4 4 0 0 1 4-4ZM7 9h10M7 13h6"/></svg>
             <span data-i="askOnly"></span></label>
         </div>
       </fieldset>
       <p id="methodHelp" class="help"></p>
       <div id="recipient" hidden>
-        <div class="subheading"><h3 data-i="recipient"></h3><button type="button" class="plain" id="clearFields" data-i="clearFields"></button></div>
+        <h3 data-i="recipient"></h3>
         <div class="fieldGrid">
           <label><span data-i="fullName"></span><input id="fullName" type="text" autocomplete="shipping name" maxlength="60" required aria-describedby="fullNameError"><small id="fullNameError"></small></label>
           <label><span data-i="mobile"></span><input id="mobile" type="tel" inputmode="tel" autocomplete="shipping tel" maxlength="18" required aria-describedby="mobileError"><small id="mobileError"></small></label>
@@ -100,16 +120,18 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
           <button data-i="home"></button><button data-i="food"></button><button data-i="shop"></button>
         </div>
         <label class="check"><input id="sample" type="checkbox"><span data-i="include"></span></label>
+        <label class="check"><input id="ingredients" type="checkbox"><span data-i="ingredientRequest"></span></label>
         <label class="orderNote"><span data-i="instructions"></span>
           <textarea id="instructions" maxlength="150" rows="2" autocomplete="off"></textarea>
         </label>
+        <button type="button" class="plain" id="clearFields" data-i="clearFields"></button>
       </div>
     </div>
-    <aside class="letter" id="review" aria-labelledby="reviewTitle">
+    <aside class="letter" id="review" tabindex="-1" aria-labelledby="reviewTitle">
       <div class="letterhead"><h3 id="reviewTitle" data-i="summary"></h3><a href="#prices" data-i="edit"></a></div>
       <div id="items"></div>
       <div id="estimate" hidden>
-        <div class="bill"><span data-i="total"></span><strong id="subtotal"></strong></div>
+        <div class="bill"><span id="totalLabel"></span><strong id="subtotal"></strong></div>
         <div class="bill minor"><span id="feeLabel"></span><span id="feeText"></span></div>
       </div>
       <p id="estimateInfo" class="help"></p>
@@ -127,12 +149,12 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 </section>
 <section id="story" class="band">
   <div class="wrap">
-    <img src="tiffin.webp" alt="" width="1040" height="693" loading="lazy">
+    <img src="tiffin.webp" srcset="tiffin-600.webp 600w, tiffin.webp 1040w" sizes="(max-width: 720px) 86vw, min(42vw, 580px)" alt="" width="1040" height="693" loading="lazy">
     <div><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><h2 data-i="title"></h2><p data-i="body"></p></div>
   </div>
 </section>
-<section id="faq" class="wrap split">
-  <div><div class="kicker" data-i="brand"></div><h2 data-i="questions"></h2></div>
+<section id="faq" class="wrap split" aria-labelledby="faqTitle">
+  <div><div class="kicker" data-i="brand"></div><h2 id="faqTitle" data-i="questions"></h2></div>
   <div>
     <details><summary data-i="f1"></summary><p data-i="r1"></p></details>
     <details><summary data-i="f2"></summary><p data-i="r2"></p></details>
@@ -148,4 +170,4 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
   <div><a href="#prices" data-i="prices"></a><a href="#shipping" data-i="shipTitle"></a><a href="#faq" data-i="questions"></a></div>
   <div><strong data-i="support"></strong><span data-i="city"></span><a id="footPhone"></a><a id="chat" target="_blank" rel="noopener noreferrer" data-i="chat"></a></div>
 </div></footer>
-<script src="site.js"></script></body></html>
+</body></html>

@@ -53,12 +53,12 @@ const translations = {
 const packs = [
   {grams:50, price:65, colour:'#ae3215', tint:'#f7c789'},
   {grams:100, price:120, colour:'#8d2815', tint:'#e89c67'},
-  {grams:250, price:270, colour:'#304e3b', tint:'#d3d4a6'}
+  {grams:250, price:280, colour:'#304e3b', tint:'#d3d4a6'}
 ];
 Object.assign(translations.en,{
   lead:'The garam masala my friends loved in my school tiffin, made by my mum Suvarna in Nagpur.',
   prices:'Packs & prices', view:'View packs', from:'From', faq:'FAQs', contact:'Enquire',
-  bulk:'Buying for a restaurant or shop?', sub:'One family recipe, three pack sizes. Select the quantities you’d like to try.',
+  bulk:'Bulk & shop enquiries', sub:'One family recipe, three pack sizes. Select the quantities you’d like to try.',
   names:['First taste','Everyday cooking','Family pack'], grams:'g', unit:'per 100 g', add:'Add one', remove:'Remove one',
   total:'Estimated subtotal', review:'Review enquiry', empty:'No packs selected',
   terms:'Proposed launch prices. Delivery is extra if applicable. Packaging shown is a design preview.',
@@ -77,7 +77,7 @@ Object.assign(translations.en,{
 Object.assign(translations.mr,{
   lead:'शाळेत माझ्या मित्रांना डब्यातली भाजी खूप आवडायची. त्यातला गरम मसाला माझी आई सुवर्णा नागपुरात घरी बनवते.',
   prices:'पाकिटे आणि किंमती',view:'पाकिटे पाहा',from:'पासून',faq:'प्रश्नोत्तरे',contact:'चौकशी करा',
-  bulk:'हॉटेल किंवा दुकानासाठी हवे आहे?',sub:'एकच घरगुती मसाला, तीन आकारांत. तुम्हाला किती पाकिटे हवी आहेत ते निवडा.',
+  bulk:'घाऊक दर विचारा',sub:'एकच घरगुती मसाला, तीन आकारांत. तुम्हाला किती पाकिटे हवी आहेत ते निवडा.',
   names:['चव पाहण्यासाठी','रोजच्या स्वयंपाकासाठी','कुटुंबासाठी'],grams:'ग्रॅम',unit:'प्रति 100 ग्रॅम',add:'एक पाकीट वाढवा',remove:'एक पाकीट कमी करा',
   total:'अंदाजे रक्कम', review:'चौकशीचा संदेश पाहा',empty:'पाकीट निवडलेले नाही',
   terms:'या सुरुवातीच्या प्रस्तावित किंमती आहेत. लागू असल्यास घरपोच सेवेचे शुल्क वेगळे असेल. पाकिटाचे चित्र केवळ नमुन्यासाठी आहे.',
@@ -96,7 +96,7 @@ Object.assign(translations.mr,{
 Object.assign(translations.hi,{
   lead:'मेरे स्कूल के टिफ़िन में दोस्तों को जिस गरम मसाले का स्वाद पसंद था, उसे मेरी माँ सुवर्णा नागपुर में घर पर बनाती हैं।',
   prices:'पैक और कीमतें',view:'पैक देखें',from:'से शुरू',faq:'सवाल',contact:'पूछताछ करें',
-  bulk:'रेस्तराँ या दुकान के लिए चाहिए?', sub:'एक ही घरेलू मसाला, तीन साइज़ में। अपनी ज़रूरत के हिसाब से पैकेट चुनें।',
+  bulk:'थोक भाव पूछें', sub:'एक ही घरेलू मसाला, तीन साइज़ में। अपनी ज़रूरत के हिसाब से पैकेट चुनें।',
   names:['चखने के लिए','रोज़ की रसोई','परिवार के लिए'],grams:'ग्राम',unit:'प्रति 100 ग्राम',add:'एक पैकेट जोड़ें',remove:'एक पैकेट हटाएँ',
   total:'अनुमानित रकम',review:'संदेश देखें',empty:'कोई पैकेट नहीं चुना',
   terms:'ये प्रस्तावित शुरुआती कीमतें हैं। डिलीवरी शुल्क लागू होने पर अलग से लगेगा। पैकेट का डिज़ाइन केवल उदाहरण है।',
@@ -114,7 +114,11 @@ Object.assign(translations.hi,{
 });
 
 Object.assign(translations.en,{
-  shipping:'Shipping', shipTitle:'Shipping & pickup', review:'Continue to shipping',
+  shipping:'Delivery', shipTitle:'Delivery, pickup or enquiry', review:'Review options',
+  illustration:'AI illustration · Product appearance may vary', packLine:'One blend', offer:'Same weight for less', save:'Switch and save', lowest:'Lowest price per 100 g',
+  confirm:'Ask about prices', retail:'Retail estimate', ingredientRequest:'Ask for ingredients and allergen details',
+  ingredientLine:'Please share the ingredients, allergen information and details of any shared grinding equipment.',
+  imageAlt:'Garam masala in a brass bowl beside a school tiffin',
   intro:'Serving Nagpur. Choose delivery or pickup, or ask about a sample or wholesale rates without entering an address.',
   choose:'How would you like to get your masala?', delivery:'Delivery',pickup:'Pickup',askOnly:'Enquiry only',
   deliveryHelp:'Local delivery in Nagpur. We’ll confirm your PIN code, delivery fee and arrival time on WhatsApp before you pay.',
@@ -138,7 +142,11 @@ Object.assign(translations.en,{
   f7:'Who receives my details?',r7:'This website builds the message on your device. Opening WhatsApp passes the draft to WhatsApp. Tap Send to share it with SuvarnAai. If you use Copy or Share, check the recipient before sending.'
 });
 Object.assign(translations.mr,{
-  shipping:'वितरण',shipTitle:'घरपोच सेवा व पिकअप',review:'वितरणाचा पर्याय निवडा',
+  shipping:'वितरण',shipTitle:'घरपोच सेवा, पिकअप किंवा चौकशी',review:'पर्याय पाहा',
+  illustration:'एआयने तयार केलेले चित्र · प्रत्यक्ष मसाला वेगळा दिसू शकतो', packLine:'एकच मसाला', offer:'तेवढेच वजन, कमी किंमत', save:'पाकिटे बदलून बचत करा', lowest:'प्रति 100 ग्रॅम सर्वात कमी दर',
+  confirm:'दर विचारा', retail:'अंदाजे किरकोळ किंमत', ingredientRequest:'घटक आणि अ‍ॅलर्जीबद्दल माहिती मागवा',
+  ingredientLine:'कृपया घटक, अ‍ॅलर्जी होऊ शकणारे पदार्थ आणि त्याच यंत्रावर इतर काय दळले जाते ते कळवा.',
+  imageAlt:'शाळेच्या डब्याजवळ पितळेच्या वाटीत गरम मसाला',
   intro:'नागपूरमध्ये घरपोच सेवा किंवा स्वतः येऊन घेण्याचा पर्याय निवडा. नमुना किंवा घाऊक दर विचारण्यासाठी पत्ता आवश्यक नाही.',
   choose:'मसाला कसा घ्यायचा आहे?',delivery:'घरपोच',pickup:'पिकअप',askOnly:'फक्त चौकशी',
   deliveryHelp:'आम्ही तुमच्या पिन कोडवर सेवा उपलब्ध आहे का ते तपासून शुल्क व वेळ WhatsApp वर कळवू.',
@@ -162,7 +170,11 @@ Object.assign(translations.mr,{
   f7:'माझी माहिती कोणाला मिळते?',r7:'संदेश तुमच्या उपकरणावर तयार होतो. चॅट उघडल्यावर तो WhatsApp कडे जातो. तुम्ही पाठवल्यावर तो सुवर्णाईला मिळतो. कॉपी किंवा शेअर करताना कोणाला पाठवत आहात ते तपासा.'
 });
 Object.assign(translations.hi,{
-  shipping:'डिलीवरी',shipTitle:'डिलीवरी और पिकअप',review:'डिलीवरी का विकल्प चुनें',
+  shipping:'डिलीवरी',shipTitle:'डिलीवरी, पिकअप या पूछताछ',review:'विकल्प देखें',
+  illustration:'एआई से बना चित्र · असली मसाला अलग दिख सकता है', packLine:'एक ही मसाला', offer:'उतना ही वज़न, कम कीमत', save:'पैक बदलकर बचाएँ', lowest:'प्रति 100 ग्राम सबसे कम कीमत',
+  confirm:'भाव पूछें', retail:'अनुमानित खुदरा कीमत', ingredientRequest:'सामग्री और एलर्जी की जानकारी माँगें',
+  ingredientLine:'कृपया सामग्री, एलर्जी पैदा करने वाली चीज़ों और उसी चक्की में पिसने वाले दूसरे पदार्थों की जानकारी दें।',
+  imageAlt:'स्कूल के टिफ़िन के पास पीतल की कटोरी में गरम मसाला',
   intro:'नागपुर में होम डिलीवरी या पिकअप चुनें। बिना पता दिए सैंपल या थोक भाव के बारे में भी पूछ सकते हैं।',
   choose:'आप मसाला कैसे लेना चाहेंगे?',delivery:'डिलीवरी',pickup:'पिकअप',askOnly:'सिर्फ़ पूछताछ',
   deliveryHelp:'आपके पिन कोड पर डिलीवरी की उपलब्धता, शुल्क और समय की पुष्टि हम भुगतान से पहले WhatsApp पर करेंगे।',
@@ -224,7 +236,7 @@ const readField = id => ($('#'+id).value || '').trim().replace(/\s+/g,' ');
 const digits = s => s.replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406));
 const normalizePhone = s => digits(s).replace(/[\s()-]/g,'').replace(/^(?:\+?91|0)(?=\d{10}$)/,'');
 const pinCode = () => digits(readField('pin')).replace(/\s/g,'');
-let method = 'delivery', showErrors = false, lastCart;
+let method = 'ask', showErrors = false, lastCart;
 const notesByMethod = {delivery:'',pickup:'',ask:''};
 function errors(){
   const issues = {};
@@ -249,7 +261,8 @@ function paintErrors(focus=false){
   const first=Object.keys(issues)[0];
   $('#validation').hidden=!showErrors || !(missing||first);
   $('#validation').textContent=missing?t.needPack:first?t.required:'';
-  if (focus && !missing && first) $('#'+first).focus();
+  if (focus && missing) $('#plus0').focus();
+  else if (focus && first) $('#'+first).focus();
   return !(first || missing);
 }
 function setMethod(value){
@@ -278,6 +291,30 @@ function details(lines){
   if(readField('instructions'))lines.push(t.notes+' — '+readField('instructions'));
   lines.push(method==='ask'?t.end:t[method+'End']);
 }
+// Suggest an exact-weight alternative only. Never replace the buyer's pack sizes automatically.
+function cheaperPacks(grams, total){
+  const [small,medium,large]=packs;
+  let best=null;
+  for(let l=0;l<=99 && l*large.grams<=grams;l++){
+    const rest=grams-l*large.grams;
+    for(let m=0;m<=99 && m*medium.grams<=rest;m++){
+      const n=(rest-m*medium.grams)/small.grams;
+      if(!Number.isInteger(n) || n>99)continue;
+      const cost=n*small.price+m*medium.price+l*large.price;
+      if(cost<total && (!best || cost<best.cost))best={counts:[n,m,l],cost};
+    }
+  }
+  return best;
+}
+let alternative;
+function showAlternative(grams,total){
+  alternative=grams ? cheaperPacks(grams,total) : null;
+  $('#saving').hidden=!alternative;
+  if(!alternative)return;
+  const packList=alternative.counts.map((n,i)=>n ? n+' × '+weight(packs[i].grams) : '').filter(Boolean);
+  $('#suggestion').textContent=t.offer+' · '+packList.join(' + ')+' — '+rupees(alternative.cost);
+  $('#swap').textContent=t.save+' '+rupees(total-alternative.cost);
+}
 function update(){
   let total=0,grams=0;
   const count=qty.reduce((sum,n)=>sum+n,0);
@@ -298,14 +335,22 @@ function update(){
       <strong>${rupees(pack.price*n)}</strong></div>`);
   });
   $('#bagCount').textContent=count;
+  const hasRequest=count || $('#sample').checked;
+  $('.bag').href=hasRequest?'#review':'#prices';
+  $('#bagLabel').textContent=hasRequest?t.summary:t.view;
+  $('#continue').textContent=hasRequest?t.review:t.confirm;
   $('#cost').textContent=grams?rupees(total)+' · '+weight(grams):rupees(0);
-  if(grams)lines.push(t.total+' — '+rupees(total));
+  const totalLabel=mode===0?t.total:t.retail;
+  $('#totalLabel').textContent=totalLabel;
+  if(grams)lines.push(totalLabel+' — '+rupees(total));
+  if($('#ingredients').checked)lines.push(t.ingredientLine);
   if($('#sample').checked){
     lines.push(t.sampleLine);
     rows.push('<div class="productRow">'+t.sampleOnly+'</div>');
   }
   if(!grams && !rows.length && method==='ask')rows.push('<div class="productRow">'+t.quoteOnly+'</div>');
   if(lastCart!==cartKey){
+    showAlternative(grams,total);
     $('#items').innerHTML=rows.join('');
     lastCart=cartKey;
   }
@@ -314,7 +359,7 @@ function update(){
   $('#feeLabel').textContent=method==='pickup'?t.pickupAt:t.fee;
   $('#feeText').textContent=method==='pickup'?t.byTime:t.arrange;
   $('.minor').hidden=method==='ask';
-  $('#estimateInfo').textContent=grams || rows.length ? t.estimate : t.noPacks;
+  $('#estimateInfo').textContent=hasRequest || method==='ask' ? t.estimate : t.noPacks;
   details(lines);
   $('#msg').textContent=lines.join('\n');
   $('.status').textContent='';
@@ -332,11 +377,17 @@ function render(){
   document.documentElement.lang = lang;
   t = translations[lang];
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
+  $('.hero img').alt=t.imageAlt;
+  document.title=t.brand+' · '+t.a+' '+t.b+' · '+t.city;
+  $('#packLine').textContent=[t.packLine,...packs.map(p=>weight(p.grams))].join('  ·  ');
+  const bestRate=Math.min(...packs.map(p=>p.price/p.grams));
   const lowest = rupees(Math.min(...packs.map(p=>p.price)));
   $('#from').textContent = lang==='en' ? t.from+' '+lowest : lowest+' '+t.from;
   $('#packs').innerHTML = packs.map((pack,i)=>`
     <article class="pack">
-      <div class="art" style="--tint:${pack.tint}">${pouch(pack,i)}</div>
+      <div class="art${pack.price/pack.grams===bestRate?' best':''}" style="--tint:${pack.tint}">${pouch(pack,i)}
+        ${pack.price/pack.grams===bestRate?'<span class="value">'+t.lowest+'</span>':''}
+      </div>
       <div class="info"><h3>${t.names[i]}</h3>
         <p><strong>${weight(pack.grams)}</strong> <b>${rupees(pack.price)}</b></p>
         <small>${rupees(pack.price*100/pack.grams)} ${t.unit}</small>
@@ -365,11 +416,21 @@ $('#clearFields').onclick=()=>{
   for(const key of methods) notesByMethod[key]='';
   showErrors=false;
   update();
-  $('#fullName').focus();
+  $(method==='ask'?'#instructions':'#fullName').focus();
+};
+$('#swap').onclick=()=>{
+  if(!alternative)return;
+  alternative.counts.forEach((n,i)=>qty[i]=n);
+  update();
+  $('#continue').focus();
+};
+$('#continue').onclick=()=>{
+  if(!qty.some(Boolean) && !$('#sample').checked)setMethod('ask');
 };
 $('.bulk').onclick=()=>{mode=1;setMethod('ask')};
 $('.sample').onclick=()=>{$('#sample').checked=true;setMethod('ask')};
 $('#sample').onchange=update;
+$('#ingredients').onchange=update;
 $('#whatsapp').onclick=()=>{
   const draft=reviewDraft();
   if(!draft)return;
@@ -402,3 +463,4 @@ $('#sun').setAttribute('d',Array.from({length:48},(_,i)=>{
   return (i?'L':'M')+(80+Math.cos(a)*r)+' '+(80+Math.sin(a)*r)
 }).join('')+'Z');
 render();
+document.body.classList.remove('loading');
