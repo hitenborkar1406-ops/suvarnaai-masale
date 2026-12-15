@@ -1,38 +1,76 @@
 # SuvarnAai Masale · सुवर्णाई मसाले
 
-A Nagpur family garam masala project dedicated to Suvarna. The school tiffin inspired the brand. This is a pre-launch draft.
+Mobile-first pre-launch catalogue and WhatsApp ordering for a family in Nagpur. Read [BUSINESS_LAUNCH.md](BUSINESS_LAUNCH.md) before accepting commercial requests. This repository contains public code, reference material and a verified WhatsApp QR. The calculator in a developer's ignored private folder is separate from the storefront.
 
-## Run the site
+## Run the full site
 
-From the root, run `python3 -m http.server 8080 --directory website` and open [the local page](http://localhost:8080). There is no build step, account system, tracking or payment processor. Serve the contents of `website/` at the root of any static HTTPS host. The private review site is a separate deployment. Pushing this repository alone does not update it.
+Use Node 20 or newer and Python 3. There is no runtime framework or remote font service. Build the HTML from the repository root. **Serve only `dist/`**. The HTML under `website/` is a source template with build slots.
 
-Run `node --test tests/site.test.cjs` with Node 20 or newer. Check the language menu, keyboard navigation, small screens and clipboard permissions manually after editing. The translation strings are in [site.js](website/site.js). The site prepares a message and opens it in WhatsApp for the business number. The visitor must press Send. Calling, copying and native sharing are also available. There is no automated ordering, payment or data collection.
+```sh
+npm run build
+python3 -m http.server 8173 --bind 127.0.0.1 --directory dist
+```
 
-## Shipping and privacy
+Open [the store](http://127.0.0.1:8173/), [pack finder](http://127.0.0.1:8173/guide/), [kitchen](http://127.0.0.1:8173/kitchen/), [samples](http://127.0.0.1:8173/samples/), [bulk](http://127.0.0.1:8173/bulk/), [partner](http://127.0.0.1:8173/partner/) or [card](http://127.0.0.1:8173/card/). Rebuild and refresh after editing. Use a fresh checkout for releases to avoid orphaned assets.
 
-The [shipping section](website/index.html#shipping) supports local delivery in Nagpur, pickup by arrangement and enquiries. Delivery requires a name, an Indian mobile number, a street address, a locality and a six-digit PIN code. The landmark is optional. Pickup uses only the name and mobile number. Enquiry only is the default and skips both contact and address fields. Customers can ask for ingredients and allergen information in their draft. Each option has separate notes. Clear details erases all three sets of notes and the recipient fields.
+## Configuration map
 
-The customer can review their message before opening WhatsApp, copying or sharing it. The website keeps the form in memory and has no customer database. Opening WhatsApp passes the draft to WhatsApp in a link. The customer still chooses whether to send it. Never commit customer details.
+| Source | Changes |
+|---|---|
+| [store.js](website/store.js) | Public phone, packs, pricing, availability, requests, discounts, service map and batch data |
+| [checkout-copy.js](website/checkout-copy.js) | Store and checkout translations, one row per key, in English, Hindi and Marathi order |
+| [index.html](website/index.html), [site.js](website/site.js), [shop.css](website/shop.css) | Home template, quantities, checkout, validation and responsive styles |
+| [layout.cjs](tools/layout.cjs), [pages.cjs](tools/pages.cjs), [recipes.cjs](tools/recipes.cjs) | Shared sections, public terms, forms, new routes and dishes |
+| [shared.js](website/shared.js), [lead.js](website/lead.js), [finder.js](website/finder.js), [batch.js](website/batch.js), [kitchen.js](website/kitchen.js) | Language, sharing, lead review, monthly estimates, calendar export and batch lookup |
+| [build.cjs](tools/build.cjs) | Page assembly, metadata, deployment checks and web manifest |
 
-PIN validation checks format only. Confirm coverage, charges, time, payment and the pickup point directly with customers. To publish confirmed delivery terms, edit the deliveryHelp, pickupHelp, fee and FAQ translations for all three languages in [site.js](website/site.js).
+- Keep the three retail weights in ascending order. Edit integer rupee prices and set `enabled` false to pause a size. Update the tests with approved prices. The cart suggests equivalent weights only, never changes sizes automatically, and supports up to 99 of each retail pack. Bulk sizes use enquiries. Add a verified pack photo as a file directly in `website/`, then set its filename in `photo`. Update art dimensions, both responsive food images, alternative text, captions and policy copy together. Treat uploaded assets as public. Strip location data.
+- For verified facts use three-element string arrays in the order English, Hindi, Marathi for `ingredients`, `allergens`, `announcement` and any **public** trade terms. Never put confidential retailer data in JavaScript. Replace the draft policy text and publish the verified full label and business disclosures before switching on sales.
+- A `zones` key is a six-digit PIN. Its object contains `fee` in whole rupees or null, plus an optional three-language `eta` array. Add blocked PIN strings to `closedPins`. Enable `restrictToZones` only after verifying the coverage list. Unknown areas require manual confirmation. Explicitly unsupported addresses cannot proceed with delivery. The checkout uses Nagpur as a fixed city. To expand, add approved city options mapped to the appropriate PIN rules, update the translated address, terms and structured area, then retest.
+- Set `pickup` and `sample.enabled` as appropriate. Edit pickup wording when disabling it. Sample prices are separate quotes and never enter a retail total. Cash and UPI are requests for manual confirmation. Keep `chat` in `payments` for fallback and remove any unavailable preference. No UPI ID or payment secret belongs in the site.
+- Discount keys are public uppercase codes. Each entry has `minimum` in rupees and integer `percent` from 1 through 100. A single discount rounds to the nearest whole rupee before delivery. Optional `referral` must match an active code. On an approved public URL sharing appends `?ref=CODE` to prefill it. This does not track users, pay referrers or enforce redemption limits. Check all discounts manually.
+- Verified `batches` entries are keyed by uppercase code using letters, digits, hyphens or underscores. Supply `packed` and `bestBefore` as YYYY-MM-DD and `storage` as three translations. Link package QR codes to `batch/?code=CODE` on the approved domain. No records ship by default. Publish only data customers may see.
+- Language and retail counts persist with local storage when available. No form fields are saved by the app. A WhatsApp draft enters a third-party URL when opened and may remain in history. Send only after review. The site does not detect whether a message was sent. Customer status updates use the original chat. Users import reminder files themselves. Calendar notification behaviour depends on their device.
 
-## Pack settings
+## Tests
 
-Edit the `packs` array in [site.js](website/site.js) to change the proposed prices in rupees. The site calculates price per 100 g, pack subtotals and total weight from this list. Confirm prices and delivery charges before launch. The illustrated pouches are concepts. The current pack counts are kept in memory only and reset on refresh.
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+# With the server above running, start this from a second terminal.
+BROWSER_PATH=/opt/microsoft/msedge/msedge npm run browser
+```
 
-The direct pickup pilot prices are ₹65 for 50 g, ₹120 for 100 g and ₹280 for 250 g. The three-pack comparison offers a cheaper combination only for exactly the same weight, with a maximum of 99 per size. The buyer must opt in. For example, two 100 g packs and one 50 g pack total ₹305, compared with ₹280 for one 250 g pack. Business enquiries show retail estimates and ask for a separate quote.
+Use the path to an installed Chromium-based browser if different. Browser tests use Playwright Core and axe-core only in development. They intercept outgoing drafts, check the known public phone, exercise isolated synthetic settings and validate local paths. Set `SHOTS=1` on Linux to save selected screenshots under /tmp. Validate a real Android and iPhone handoff, native sharing, keyboard, screen reader, Devanagari text, call destination and calendar import before public release. No gateway or admin integration exists to test. Use `node --check` on changed JS/CJS files. The build and tests need no live business data.
 
-The sample checkbox works even with no packs selected. Test a home enquiry, a restaurant quote and a shop enquiry in Marathi, Hindi and English. Update the price assertions in the test file when changing the catalogue.
+## Hosting and search
 
-## Before public release
+No public domain, deployment workflow or production server was verified. The GitHub repository is public. Pushing a branch does not configure hosting. No services or subscriptions are required for local use.
 
-- Get Suvarna’s agreement on the brand, look up similar marks, and verify food and packaging obligations in the [Nagpur launch guide](guide/Nagpur-Launch-Guide.pdf).
-- Replace both sizes of each illustrative food image (`masala.webp`, `masala-720.webp`, `tiffin.webp`, `tiffin-600.webp`) with approved photos. Update dimensions and the caption and alt text in all three languages. Verify claims, ingredients, shared equipment, pack details, shelf life and instructions. The bundled fonts have licence files in the website folder.
-- Verify registration or licence status on [FoSCoS](https://foscos.fssai.gov.in/), and review the label and online product information against current requirements before accepting orders. Confirm pickup details, delivery fees, payment and replacement terms.
-- Check the phone links in the HTML fallback when changing `businessPhone`. Disable JavaScript to test the fallback.
-- The [business card](print/SuvarnAai-Card.pdf) links to the same WhatsApp chat as the store. Print at actual size, 3.5 by 2 inches. Test the QR code on your own phone before printing in bulk.
-- Keep formula weights, customer information, bank details, identification records and filled logs outside the repository. Blank field sheets can be printed from the guide.
+1. Copy [the environment example](.env.example) to a private .env file or set equivalent build variables on your host. Leave SITE_URL blank for local work and INDEX_SITE false during review. These two values are public build inputs. Load an env file explicitly using `node --env-file=.env tools/build.cjs` with a Node release supporting that option, or export the variables in the shell.
+2. Use the confirmed HTTPS base including any project subpath as SITE_URL. The build writes canonical links, Open Graph URLs, referral links, batch-friendly routes and sitemap.xml for that host. Product schema deliberately omits unverified offers and ratings. Until a domain is set, sharing includes the WhatsApp contact and recipe text. A manifest and local icons support home-screen use. There is no offline order cache. Keep checkout connected so pricing and stock settings update.
+3. Run the tests, build and serve **only dist/** on a static HTTPS host with directory indexes. For GitHub Pages, use an approved Pages Actions deployment that builds this branch with Node and uploads dist as the Pages artifact. Keep a private review deployment behind access controls. A noindex tag does not protect confidential content.
+4. For a custom domain, confirm ownership, set the host's prescribed DNS records, enable HTTPS and check redirects, canonical URLs, images and `/card/`. Set INDEX_SITE to true only after the launch review. Publish a fresh build and submit the resulting sitemap. Permit same-origin scripts, images and fonts, the current inline styling and normal WhatsApp navigation in host security headers. Use no-referrer, nosniff and frame restrictions. Revalidate unversioned HTML, JS and CSS on each release.
+5. Visit the published links on actual phones, confirm all translations, scan a printed proof and open drafts without sending. A successful static build verifies neither hosting nor WhatsApp delivery.
 
-## Rebuild print materials
+## Business cards
 
-Run `python3 -m pip install reportlab pillow fonttools` with RAQM and WebP support in Pillow. Put the static fonts under a directory set by `FONT_ROOT`. The files are `dm-sans/DMSans_400Regular.ttf`, `dm-sans/DMSans_700Bold.ttf`, `fraunces/Fraunces_700Bold.ttf` and `eczar/Eczar_700Bold.ttf`. Then run `python3 tools/printkit.py` from the project root. Rebuilding uses the public businessPhone value from website/site.js for the printed phone number and WhatsApp QR code. Use country code 91 followed by 10 digits.
+The [print PDF](print/SuvarnAai-Card.pdf) is 3.5 by 2 inches. The [digital PNG](print/SuvarnAai-Card.png) is 1050 by 600. With no domain they deliberately use the public WhatsApp destination. Render and decode every new card with the generator. It needs Python 3.12, the bundled website fonts, the packages below and Poppler's pdftoppm.
+
+```sh
+python3 -m venv private/card-env
+private/card-env/bin/python -m pip install -r tools/card-requirements.txt
+private/card-env/bin/python tools/card.py
+```
+
+Once the public card route is reachable, set SITE_URL and run `private/card-env/bin/python tools/card.py --site "$SITE_URL"` then rebuild with the same SITE_URL. The generator validates the QR by decoding the rendered page. Check the live destination before printing. Set `--output` to a private directory for proofs. If changing the phone, update the no-JavaScript fallback, contact display, tests and print assets together. The older [field guide](guide/Nagpur-Launch-Guide.pdf) is independently generated by tools/printkit.py using the static TTF files specified there under FONT_ROOT.
+
+## Secure backend and gateway path
+
+This static site has no API, database, password form or automatic revenue reporting. Continue manual confirmation until a backend is explicitly provisioned.
+
+- Choose an approved host, regional storage location, access policy and backup schedule. Provision separate test and production databases and identity tenants. Store DATABASE_URL, session signing material, gateway keys and webhook secrets in the **server** secret manager alone. Restrict staff by role with MFA, revocation, audit history and short sessions. Enforce authorization at the API, validate input, rate-limit requests and protect session mutations against CSRF.
+- Add versioned migrations for products, stock movements, shipments, discount redemptions, batches, customers, consent, business leads, samples, orders, immutable order line snapshots, payment events, fulfilment events, public content and staff audit records. Apply in staging first. Limit access to personal data, define deletion periods and keep encrypted backups. Reprice on the server, validate stock and PIN rules transactionally, issue unique order IDs with idempotent creation and provide authenticated customer lookup. Only then enable a protected management dashboard.
+- Complete merchant onboarding with an approved provider. Use hosted checkout with server-created INR orders in test mode first. Verify authenticated payment events, merchant, order, amount and currency, deduplicate callbacks, reconcile with the provider and test failure, retry, cancellation and refund flows. A redirect, screenshot or unverified chat is insufficient evidence of payment. Report confirmed sales separately from money actually received.
+- Keep a private, access-controlled order log while operating manually. Review prices, contacts, expiry evidence and service settings before each batch. Tag known-good releases and retain a copy of the exact deployed artifact and its configuration. Restore the last approved build if a release fails. Test recovery of private records separately. Never include customer exports or filled pilot logs in Git.
