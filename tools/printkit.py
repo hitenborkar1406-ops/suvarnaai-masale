@@ -32,7 +32,7 @@ def txt(x,y,t,sz=11,ft='d',col=brown):
     c.setFillColor(C(col));c.setFont(ft,sz);c.drawString(x,y,t)
 def rule(x,y,w,col=line):
     c.setStrokeColor(C(col));c.setLineWidth(.65);c.line(x,y,x+w,y)
-phone = re.search(r"const businessPhone = '(91[0-9]{10})'",Path('website/site.js').read_text()).group(1)
+phone = re.search(r"phone:'(91[0-9]{10})'",Path('website/store.js').read_text()).group(1)
 chat = 'https://wa.me/' + phone
 c=Canvas('print/SuvarnAai-Card.pdf',pagesize=(252,144))
 c.setTitle('SuvarnAai Masale | Nagpur | 3.5 x 2 inch card')

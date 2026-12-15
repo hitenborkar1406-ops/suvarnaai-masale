@@ -7,6 +7,8 @@
 <meta property="og:description" content="From Suvarna’s kitchen to your tiffin. Compare three pack sizes and ask about samples or pickup in Nagpur.">
 <link rel="icon" href="dabba.svg" type="image/svg+xml">
 <link rel="preload" href="Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
+<script defer src="store.js"></script>
+<script defer src="checkout-copy.js"></script>
 <script defer src="site.js"></script>
 <style>
 @font-face{font-family:Fraunces;src:url(Fraunces_700Bold.woff);font-weight:700;font-display:swap}
@@ -38,12 +40,12 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 <header class="mast"><div class="wrap mastInner"><a href="#" class="brand"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><span>SuvarnAai<small>Masale</small></span></a>
 <nav><a href="#prices" data-i="prices"></a><a href="#shipping" data-i="shipping"></a><a href="#story" data-i="story"></a><a href="#faq" data-i="faq"></a></nav>
 <div class="navTools"><label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Language / भाषा"><option lang="en" value="en">English</option><option lang="mr" value="mr">मराठी</option><option lang="hi" value="hi">हिन्दी</option></select></label>
-<a href="#review" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" id="bagLabel"></span><span id="bagCount" aria-live="polite">0</span></a>
+<a href="#cart" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" id="bagLabel"></span><span id="bagCount" aria-live="polite">0</span></a>
 </div></div></header>
 <main><section class="wrap hero"><div>
 <div class="kicker" data-i="place">Homemade in Nagpur</div>
 <h1><span data-i="a">Garam</span> <span data-i="b">Masala</span></h1>
-<div class="motto" lang="mr">आईच्या हातची सोनेरी चव</div>
+<div class="motto" data-i="tagline">Made by Aai. Loved around the table.</div>
 <p class="lead" data-i="lead">The garam masala my friends loved in my school tiffin, made by my mum Suvarna in Nagpur.</p>
 <p class="packLine" id="packLine">One blend · 50 g · 100 g · 250 g</p>
 <div class="fallback">
@@ -64,19 +66,33 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
     <h2 id="priceHeading" data-i="prices"></h2>
     <p data-i="sub"></p>
     <div id="packs"></div>
+    <p id="cartStatus" role="status"></p>
+    <div class="tradeStrip" id="tradeStrip"></div>
     <div class="saving" id="saving" hidden>
       <span id="suggestion" aria-live="polite"></span>
       <button type="button" id="swap"></button>
     </div>
     <div class="summary">
       <div><span data-i="total"></span><strong id="cost" aria-live="polite"></strong></div>
-      <a href="#shipping" class="cta" id="continue"></a>
+      <a href="#cart" class="cta" id="continue"></a>
     </div>
     <p class="fine" data-i="terms"></p>
   </div>
 </section>
+<section id="cart" class="wrap basket" tabindex="-1" aria-labelledby="cartTitle">
+  <h2 id="cartTitle" data-i="cart"></h2>
+  <p id="empty" data-i="empty"></p>
+  <div id="basketRows"></div>
+  <div id="basketTools" hidden>
+    <button class="plain" id="emptyCart" data-i="clear"></button>
+    <label class="entry"><span data-i="coupon"></span><input type="text" maxlength="32" id="coupon" spellcheck="false" autocapitalize="characters"></label>
+    <p id="couponStatus" role="status"></p>
+    <div class="bill"><span data-i="total"></span><strong id="cartNet" aria-live="polite"></strong></div>
+  </div>
+  <div class="actions"><a class="cta" href="#shipping" id="checkout" data-i="next"></a><a href="#prices" data-i="view" class="plain"></a></div>
+</section>
 <section class="wrap checkout" id="shipping" tabindex="-1" aria-labelledby="shippingHeading">
-  <div id="try"></div>
+
   <div class="kicker" data-i="local"></div>
   <h2 id="shippingHeading" data-i="shipTitle"></h2>
   <p data-i="intro" class="shipIntro"></p>
@@ -111,15 +127,21 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
             <label><span data-i="pin"></span><input id="pin" type="text" inputmode="numeric" autocomplete="shipping postal-code" maxlength="7" required aria-describedby="pinError"><small id="pinError"></small></label>
             <label class="full"><span data-i="landmark"></span><input id="landmark" maxlength="60" autocomplete="off"></label>
           </div>
+          <button type="button" class="plain" id="checkPin" data-i="check"></button>
+          <p role="status" class="help" id="pinStatus"></p>
           <div class="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i="city"></span></div>
         </div>
+      </div>
+      <div id="paymentBlock">
+        <label class="entry"><span data-i="pref"></span><select id="payment"></select></label>
+        <p class="help" data-i="payHelp"></p>
       </div>
       <div class="audience">
         <h3 id="buyer" data-i="buyer"></h3>
         <div class="options" role="group" aria-labelledby="buyer">
           <button data-i="home"></button><button data-i="food"></button><button data-i="shop"></button>
         </div>
-        <label class="check"><input id="sample" type="checkbox"><span data-i="include"></span></label>
+        <label class="check"><input id="sample" type="checkbox"><span data-i="include"></span></label><p id="sampleNote" class="help"></p>
         <label class="check"><input id="ingredients" type="checkbox"><span data-i="ingredientRequest"></span></label>
         <label class="orderNote"><span data-i="instructions"></span>
           <textarea id="instructions" maxlength="150" rows="2" autocomplete="off"></textarea>
@@ -134,6 +156,7 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
         <div class="bill"><span id="totalLabel"></span><strong id="subtotal"></strong></div>
         <div class="bill minor"><span id="feeLabel"></span><span id="feeText"></span></div>
       </div>
+      <p class="help" id="breakdown"></p>
       <p id="estimateInfo" class="help"></p>
       <details id="messagePreview"><summary data-i="preview"></summary><p class="message" id="msg"></p></details>
       <p id="validation" role="alert" hidden></p>

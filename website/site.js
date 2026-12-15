@@ -1,4 +1,4 @@
-const businessPhone = '918208668789';
+const businessPhone = Store.config.phone;
 const displayPhone = '+' + businessPhone.slice(0,2) + ' ' + businessPhone.slice(2,7) + ' ' + businessPhone.slice(7);
 const translations = {
   "en": {
@@ -50,11 +50,12 @@ const translations = {
     "fail": "ऊपर दिया संदेश चुनकर कॉपी करें।"
   }
 };
-const packs = [
-  {grams:50, price:65, colour:'#ae3215', tint:'#f7c789'},
-  {grams:100, price:120, colour:'#8d2815', tint:'#e89c67'},
-  {grams:250, price:280, colour:'#304e3b', tint:'#d3d4a6'}
-];
+const config=Store.config;
+const packs=config.packs;
+const locales=['en','hi','mr'];
+for(const [key,values] of Object.entries(checkoutCopy)){
+  locales.forEach((id,i)=>translations[id][key]=values[i]);
+}
 Object.assign(translations.en,{
   lead:'The garam masala my friends loved in my school tiffin, made by my mum Suvarna in Nagpur.',
   prices:'Packs & prices', view:'View packs', from:'From', faq:'FAQs', contact:'Enquire',
@@ -200,7 +201,7 @@ Object.assign(translations.hi,{
 
 const $ = s => document.querySelector(s);
 const options = [...document.querySelectorAll('.options button')];
-const qty = packs.map(() => 0);
+const qty = Store.cart();
 let mode = 0, t, lang;
 const rupees = value => '₹' + value.toLocaleString('en-IN',{maximumFractionDigits:2});
 const weight = grams => grams + ' ' + t.grams;
@@ -233,9 +234,8 @@ const addressKeys = ['street','area','pin','landmark'];
 const inputs = [...contactKeys,...addressKeys,'instructions'];
 const activeKeys = () => method === 'ask' ? [] : method === 'pickup' ? contactKeys : [...contactKeys,...addressKeys];
 const readField = id => ($('#'+id).value || '').trim().replace(/\s+/g,' ');
-const digits = s => s.replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406));
-const normalizePhone = s => digits(s).replace(/[\s()-]/g,'').replace(/^(?:\+?91|0)(?=\d{10}$)/,'');
-const pinCode = () => digits(readField('pin')).replace(/\s/g,'');
+const normalizePhone = Store.phone;
+const pinCode = () => Store.pin(readField('pin'));
 let method = 'ask', showErrors = false, lastCart;
 const notesByMethod = {delivery:'',pickup:'',ask:''};
 function errors(){
@@ -246,7 +246,8 @@ function errors(){
   if(method === 'delivery'){
     if(readField('street').length<3 || !/[\p{L}\p{N}]/u.test(readField('street'))) issues.street=t.streetError;
     if(!/\p{L}/u.test(readField('area'))) issues.area=t.areaError;
-    if(!/^[1-9][0-9]{5}$/.test(pinCode())) issues.pin=t.pinError;
+    if(!Store.validPin(pinCode())) issues.pin=t.pinError;
+    else if(Store.area(pinCode())==='outside')issues.pin=t.outside;
   }
   return issues;
 }
@@ -256,6 +257,7 @@ function paintErrors(focus=false){
   for(const key of [...contactKeys,'street','area','pin']){
     const error=showErrors && issues[key];
     $('#'+key+'Error').textContent=error||'';
+    $('#'+key).setAttribute('aria-describedby',error?key+'Error':'');
     $('#'+key).setAttribute('aria-invalid',String(Boolean(error)));
   }
   const first=Object.keys(issues)[0];
@@ -268,6 +270,7 @@ function paintErrors(focus=false){
 function setMethod(value){
   notesByMethod[method]=$('#instructions').value;
   method=value;
+  payments();
   $('#instructions').value=notesByMethod[method];
   showErrors=false;
   update();
@@ -301,6 +304,7 @@ function cheaperPacks(grams, total){
       const n=(rest-m*medium.grams)/small.grams;
       if(!Number.isInteger(n) || n>99)continue;
       const cost=n*small.price+m*medium.price+l*large.price;
+      if((n&&!small.enabled)||(m&&!medium.enabled)||(l&&!large.enabled))continue;
       if(cost<total && (!best || cost<best.cost))best={counts:[n,m,l],cost};
     }
   }
@@ -314,6 +318,64 @@ function showAlternative(grams,total){
   const packList=alternative.counts.map((n,i)=>n ? n+' × '+weight(packs[i].grams) : '').filter(Boolean);
   $('#suggestion').textContent=t.offer+' · '+packList.join(' + ')+' — '+rupees(alternative.cost);
   $('#swap').textContent=t.save+' '+rupees(total-alternative.cost);
+}
+function change(i,amount){
+  qty[i]=packs[i].enabled?Math.max(0,Math.min(99,qty[i]+amount)):0;
+  update();
+  $('#cartStatus').textContent=qty[i]===99?t.limit:weight(packs[i].grams)+' × '+qty[i]+' · '+$('#cost').textContent;
+}
+function cartRows(count){
+  $('#empty').hidden=!!count;
+  $('#basketTools').hidden=$('#checkout').hidden=!count;
+  $('#basketRows').innerHTML=packs.map((pack,i)=>qty[i]?`
+    <div class="cartRow"><div><strong>${weight(pack.grams)} · ${rupees(pack.price*qty[i])}</strong>
+    <button class="plain" id="delete${i}" aria-label="${t.removeItem} ${weight(pack.grams)}">${t.removeItem}</button></div>
+    <div class="counter"><button id="less${i}" aria-label="${t.remove} ${weight(pack.grams)}">−</button>
+    <output>${qty[i]}</output><button id="more${i}" aria-label="${t.add} ${weight(pack.grams)}" ${qty[i]===99?'disabled':''}>+</button></div></div>`:'').join('');
+  qty.forEach((n,i)=>{
+    if(!n)return;
+    for(const [key,delta] of [['delete',-n],['less',-1],['more',1]]){
+      $('#'+key+i).onclick=()=>{
+        change(i,delta);
+        $(qty[i]?'#'+(qty[i]===99?'less':key)+i:'#cart').focus();
+      };
+    }
+  });
+}
+function pinMessage(){
+  const code=pinCode(),state=Store.area(code);
+  const zone=config.zones[code];
+  return [state==='invalid'?t.pinError:t[state],state==='served'?
+    (zone.fee==null?t.arrange:rupees(zone.fee)):null, state==='served'?zone.eta?.[locales.indexOf(lang)]:null].filter(Boolean).join(' · ');
+}
+function billing(total,lines){
+  const coupon=readField('coupon').toUpperCase();
+  const bill=Store.quote(total,method,pinCode(),coupon);
+  const notes=[];
+  $('#couponStatus').textContent=coupon?(bill.eligible?t.discount+' −'+rupees(bill.discount):t.wrong):'';
+  $('#cartNet').textContent=rupees(bill.net);
+  $('#paymentBlock').hidden=method==='ask';
+  $('#feeText').textContent=method==='pickup'?t.byTime:bill.fee===null?t.arrange:rupees(bill.fee);
+  $('#pinStatus').textContent=Store.validPin(pinCode())?pinMessage():'';
+  if(total){
+    if(bill.eligible) notes.push(t.discount+' '+coupon+' −'+rupees(bill.discount));
+    if(method==='delivery'&&bill.fee!==null)notes.push(t.fee+' '+rupees(bill.fee));
+    if(bill.total!==null)notes.push(t.grand+' '+rupees(bill.total));
+    else {
+      if(bill.discount)notes.push(t.total+' '+rupees(bill.net));
+      notes.push(t.awaiting);
+    }
+  }
+  if(method!=='ask')notes.push(t.pref+' — '+paymentName($('#payment').value));
+  $('#breakdown').textContent=notes.join(' · ');
+  lines.push(...notes);
+}
+function paymentName(key){return key==='cash'?t.cash:key==='upi'?t.upi:t.arrange}
+function payments(){
+  const el=$('#payment'),prev=el.value;
+  const allowed=config.payments.filter(k=>k!=='cash'||method==='delivery');
+  el.innerHTML=allowed.map(k=>`<option value="${k}">${paymentName(k)}</option>`).join('');
+  el.value=allowed.includes(prev)?prev:allowed[0];
 }
 function update(){
   let total=0,grams=0;
@@ -336,28 +398,32 @@ function update(){
   });
   $('#bagCount').textContent=count;
   const hasRequest=count || $('#sample').checked;
-  $('.bag').href=hasRequest?'#review':'#prices';
-  $('#bagLabel').textContent=hasRequest?t.summary:t.view;
-  $('#continue').textContent=hasRequest?t.review:t.confirm;
+  $('.bag').href='#cart';
+  $('#bagLabel').textContent=t.cart;
+  $('#continue').textContent=count?t.cart:t.confirm;
+  $('#continue').href=count?'#cart':'#shipping';
   $('#cost').textContent=grams?rupees(total)+' · '+weight(grams):rupees(0);
   const totalLabel=mode===0?t.total:t.retail;
   $('#totalLabel').textContent=totalLabel;
   if(grams)lines.push(totalLabel+' — '+rupees(total));
   if($('#ingredients').checked)lines.push(t.ingredientLine);
   if($('#sample').checked){
-    lines.push(t.sampleLine);
+    lines.push(t.sampleLine+(config.sample.price==null?'':' '+rupees(config.sample.price)));
+    if(config.sample.price!=null)lines.push(t.sampleNote+' · '+t.arrange);
     rows.push('<div class="productRow">'+t.sampleOnly+'</div>');
   }
   if(!grams && !rows.length && method==='ask')rows.push('<div class="productRow">'+t.quoteOnly+'</div>');
   if(lastCart!==cartKey){
     showAlternative(grams,total);
+    cartRows(count);
+    Store.persist(qty);
     $('#items').innerHTML=rows.join('');
     lastCart=cartKey;
   }
   $('#subtotal').textContent=rupees(total);
   $('#estimate').hidden=!grams;
   $('#feeLabel').textContent=method==='pickup'?t.pickupAt:t.fee;
-  $('#feeText').textContent=method==='pickup'?t.byTime:t.arrange;
+  billing(total,lines);
   $('.minor').hidden=method==='ask';
   $('#estimateInfo').textContent=hasRequest || method==='ask' ? t.estimate : t.noPacks;
   details(lines);
@@ -376,37 +442,66 @@ function render(){
   lang = $('#language').value;
   document.documentElement.lang = lang;
   t = translations[lang];
+  Store.save('language',lang);
+  payments();
+  $('#cartStatus').textContent='';
+  $('#pickup').parentElement.hidden=!config.pickup;
+  $('.sample').hidden=$('#sample').parentElement.hidden=!config.sample.enabled;
+  $('#sampleNote').textContent=!config.sample.enabled?'':config.sample.price===null?t.sampleAsk:t.sampleNote+' · '+rupees(config.sample.price)+' · '+t.arrange;
+  $('#tradeStrip').innerHTML=config.bulkGrams.map(g=>`<a href="bulk/?grams=${g}">${g===1000?'1 kg':weight(g)} · ${t.quote} ↗</a>`).join('');
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
   $('.hero img').alt=t.imageAlt;
   document.title=t.brand+' · '+t.a+' '+t.b+' · '+t.city;
   $('#packLine').textContent=[t.packLine,...packs.map(p=>weight(p.grams))].join('  ·  ');
-  const bestRate=Math.min(...packs.map(p=>p.price/p.grams));
-  const lowest = rupees(Math.min(...packs.map(p=>p.price)));
-  $('#from').textContent = lang==='en' ? t.from+' '+lowest : lowest+' '+t.from;
+  const bestRate=Math.min(...packs.filter(p=>p.enabled).map(p=>p.price/p.grams));
+  const lowest = rupees(Math.min(...packs.filter(p=>p.enabled).map(p=>p.price)));
+  $('#from').textContent = !packs.some(p=>p.enabled)?t.sold:lang==='en' ? t.from+' '+lowest : lowest+' '+t.from;
   $('#packs').innerHTML = packs.map((pack,i)=>`
-    <article class="pack">
-      <div class="art${pack.price/pack.grams===bestRate?' best':''}" style="--tint:${pack.tint}">${pouch(pack,i)}
+    <article class="pack" id="pack-${pack.grams}">
+      <div class="art${pack.price/pack.grams===bestRate?' best':''}" style="--tint:${pack.tint}">${pack.photo?`<img src="${pack.photo}" alt="${t.a} ${t.b} ${weight(pack.grams)}" loading="lazy" width="240" height="240">`:pouch(pack,i)}
         ${pack.price/pack.grams===bestRate?'<span class="value">'+t.lowest+'</span>':''}
       </div>
       <div class="info"><h3>${t.names[i]}</h3>
         <p><strong>${weight(pack.grams)}</strong> <b>${rupees(pack.price)}</b></p>
         <small>${rupees(pack.price*100/pack.grams)} ${t.unit}</small>
-        <div class="counter">
+        <p class="packDesc">${t.desc[i]}</p>
+        <div class="counter" ${pack.enabled?'':'hidden'}>
           <button id="minus${i}" aria-label="${t.remove} · ${weight(pack.grams)}">−</button>
           <output id="count${i}" aria-label="${weight(pack.grams)}">0</output>
           <button id="plus${i}" aria-label="${t.add} · ${weight(pack.grams)}">+</button>
         </div>
+        <div class="purchase" ${pack.enabled?'':'hidden'}>
+          <button class="cta" id="add${i}">${t.addCart}</button>
+          <a id="buy${i}" href="#shipping">${t.buy}</a>
+        </div>
+        ${pack.enabled?'':'<strong>'+t.sold+'</strong>'}
+        <details><summary>${t.details}</summary><p>${t.care}</p><p>${[config.ingredients,config.allergens].map(v=>v?.[locales.indexOf(lang)]).filter(Boolean).join(' ')||t.r4}</p>
+        <a href="https://wa.me/?text=${encodeURIComponent(t.brand+' · '+t.a+' '+t.b+' · '+weight(pack.grams)+' · '+rupees(pack.price)+' '+Store.shareURL('#pack-'+pack.grams))}">${t.sharePack} ↗</a></details>
       </div>
     </article>`).join('');
   packs.forEach((_,i)=>{
-    $('#plus'+i).onclick=()=>{qty[i]=Math.min(99,qty[i]+1);update()};
-    $('#minus'+i).onclick=()=>{qty[i]=Math.max(0,qty[i]-1);update()};
+    $('#plus'+i).onclick=$('#add'+i).onclick=()=>change(i,1);
+    $('#minus'+i).onclick=()=>change(i,-1);
+    $('#buy'+i).onclick=()=>{
+      if(!qty[i])change(i,1);
+      mode=0;
+      if(method==='ask')setMethod('delivery');else update();
+    };
   });
   update();
 }
 $('#number').textContent = $('#footPhone').textContent = displayPhone;
 $('#phone').href = $('#footPhone').href = 'tel:+' + businessPhone;
 $('#language').onchange=render;
+$('#checkPin').onclick=()=>{$('#pinStatus').textContent=pinMessage()};
+$('#coupon').oninput=$('#payment').onchange=update;
+$('#emptyCart').onclick=()=>{
+  qty.fill(0);
+  $('#coupon').value='';
+  update();
+  $('#cart').focus();
+};
+$('#checkout').onclick=()=>{if(method==='ask' && mode===0)setMethod('delivery')};
 options.forEach((el,i)=>el.onclick=()=>{mode=i;update()});
 $('#chat').href='https://wa.me/'+businessPhone;
 methods.forEach(id=>$('#'+id).onchange=()=>setMethod(id));
@@ -462,5 +557,7 @@ $('#sun').setAttribute('d',Array.from({length:48},(_,i)=>{
   const a=i*Math.PI/24,r=i%2?71:80;
   return (i?'L':'M')+(80+Math.cos(a)*r)+' '+(80+Math.sin(a)*r)
 }).join('')+'Z');
+const savedLanguage=Store.read('language','en');
+$('#language').value=locales.includes(savedLanguage)?savedLanguage:'en';
 render();
 document.body.classList.remove('loading');

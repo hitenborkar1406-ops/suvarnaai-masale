@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync('website/index.html','utf8');
-const js=fs.readFileSync('website/site.js','utf8');
+const js=['store.js','checkout-copy.js','site.js'].map(p=>fs.readFileSync('website/'+p,'utf8')).join('\n');
 test('All web assets resolve locally',()=>{
   assert.ok(fs.existsSync('website/shop.css'));
   for(const [,asset] of html.matchAll(/href="([^"]+\.(?:woff|svg))"/g))
@@ -19,7 +19,7 @@ test('All web assets resolve locally',()=>{
 function load(){
   const fields=[...html.matchAll(/data-i="(\w+)"/g)].map(([,i])=>({dataset:{i}}));
   const options=['home','food','shop'].map(()=>({setAttribute(k,v){this[k]=v}}));
-  const element=()=>({value:'',checked:false,setAttribute(k,v){this[k]=v},focus(){this.focused=true}});
+  const element=()=>({parentElement:{},value:'',checked:false,setAttribute(k,v){this[k]=v},focus(){this.focused=true}});
   const nodes={'#language':{value:'en'}};
   const document={body:{classList:{remove(){}}},documentElement:{},querySelector:s=>nodes[s]??=element(),querySelectorAll:s=>s==='[data-i]'?fields:options};
   let stored,shared,opened;
@@ -49,15 +49,15 @@ test('Mixed pack totals stay accurate across language changes and removals',()=>
   assert.equal(n['#cost'].textContent,'₹0');
   assert.equal(n['#minus0'].disabled,true);
   n['#plus0'].onclick(); n['#plus1'].onclick(); n['#plus2'].onclick();
-  assert.equal(n['#cost'].textContent,'₹465 · 400 g');
-  assert.match(n['#packs'].innerHTML,/₹112 per 100 g/);
+  assert.equal(n['#cost'].textContent,'₹455 · 400 g');
+  assert.match(n['#packs'].innerHTML,/₹108 per 100 g/);
   n['#language'].value='mr'; n['#language'].onchange();
-  assert.equal(n['#cost'].textContent,'₹465 · 400 ग्रॅम');
+  assert.equal(n['#cost'].textContent,'₹455 · 400 ग्रॅम');
   n['#minus1'].onclick(); n['#minus1'].onclick();
-  assert.equal(n['#cost'].textContent,'₹345 · 300 ग्रॅम');
+  assert.equal(n['#cost'].textContent,'₹335 · 300 ग्रॅम');
   assert.doesNotMatch(n['#msg'].textContent,/100 ग्रॅम/);
   n['#language'].value='hi'; n['#language'].onchange();
-  assert.match(n['#msg'].textContent,/अनुमानित रकम — ₹345/);
+  assert.match(n['#msg'].textContent,/अनुमानित रकम — ₹335/);
 });
 test('Samples are optional and do not require any packs',()=>{
   const {nodes:n,options}=load();
@@ -90,7 +90,7 @@ test('Call links and WhatsApp drafts match the public contact in every language'
       for(const checked of [true,false]){
         n['#sample'].checked=checked; n['#sample'].onchange();
         checkDraft();
-        assert.match(n['#msg'].textContent,/₹410/);
+        assert.match(n['#msg'].textContent,/₹400/);
       }
     }
   }
@@ -138,9 +138,9 @@ test('Delivery preserves selections, normalizes digits and agrees across all sha
   for(const lang of ['hi','mr','en']){
     n['#language'].value=lang; n['#language'].onchange();
     const text=n['#msg'].textContent;
-    for(const part of ['Test Buyer','+91 9000000000','440001','₹400','Example Park','Gate B & call ahead'])assert.ok(text.includes(part),part);
+    for(const part of ['Test Buyer','+91 9000000000','440001','₹390','Example Park','Gate B & call ahead'])assert.ok(text.includes(part),part);
     assert.equal(n['#bagCount'].textContent,2);
-    assert.equal(n['#subtotal'].textContent,'₹400');
+    assert.equal(n['#subtotal'].textContent,'₹390');
     assert.doesNotMatch(n['#items'].innerHTML,/Test Buyer|Test Colony/);
     n['#whatsapp'].onclick();
     await n['#copy'].onclick(); await n['#share'].onclick();
@@ -180,13 +180,13 @@ test('Sample requests work without personal details or pack selections',()=>{
   assert.equal(n['#estimate'].hidden,true);
 });
 
-test('Enquiries default to no contact fields and an empty bag returns to the packs',()=>{
+test('Enquiries default to no contact fields and an cart remains accessible',()=>{
   const {nodes:n}=load();
   assert.equal(n['#ask'].checked,true);
   assert.equal(n['#recipient'].hidden,true);
-  assert.equal(n['.bag'].href,'#prices');
+  assert.equal(n['.bag'].href,'#cart');
   n['#plus1'].onclick();
-  assert.equal(n['.bag'].href,'#review');
+  assert.equal(n['.bag'].href,'#cart');
   n['#delivery'].onchange();
   fill(n,example);
   n['#continue'].onclick();
@@ -207,17 +207,17 @@ test('A same-weight saving only applies after the buyer chooses to switch',()=>{
     n['#plus1'].onclick();n['#plus1'].onclick();n['#plus0'].onclick();
     n['#language'].value=lang;n['#language'].onchange();
     assert.equal(n['#saving'].hidden,false);
-    assert.match(n['#swap'].textContent,/₹25/);
-    assert.match(n['#suggestion'].textContent,/1 × 250 .*₹280/);
+    assert.match(n['#swap'].textContent,/₹35/);
+    assert.match(n['#suggestion'].textContent,/1 × 250 .*₹270/);
     assert.match(n['#cost'].textContent,/₹305 · 250/);
     n['#swap'].onclick();
-    assert.match(n['#cost'].textContent,/₹280 · 250/);
+    assert.match(n['#cost'].textContent,/₹270 · 250/);
     assert.equal(n['#saving'].hidden,true);
     assert.equal(n['#bagCount'].textContent,1);
     assert.equal(n['#continue'].focused,true);
     n['#whatsapp'].onclick();
     const message=new URL(openUrl()).searchParams.get('text');
-    assert.match(message,/1 × 250 .*₹280/);
+    assert.match(message,/1 × 250 .*₹270/);
     assert.doesNotMatch(message,/₹305|2 × 100/);
   }
 });
