@@ -32,6 +32,7 @@ const checkoutCopy = {
   sampleAsk:['Sample price and availability on request.','सैंपल की कीमत और उपलब्धता पूछें।','नमुन्याची किंमत आणि उपलब्धता विचारा.'],
   limit:['Maximum 99 per size. For more, ask about bulk supply.','हर साइज़ के अधिकतम 99 पैक। अधिक के लिए थोक भाव पूछें।','प्रत्येक आकाराची जास्तीत जास्त 99 पाकिटे. जास्त हवी असल्यास घाऊक दर विचारा.'],
   preview:['Review before sending','भेजने से पहले जाँचें','पाठवण्यापूर्वी तपासा'],
+  bulk:['Bulk orders','थोक ऑर्डर','घाऊक मागणी'],
   view:['Shop now','पैक खरीदें','खरेदी करा'],
   tagline:['Made by Aai. Loved around the table.','माँ के हाथों का स्वाद, हर घर के लिए।','आईच्या हातची चव, प्रत्येक घरासाठी.'],
   sampleNote:['Ask about a sample','सैंपल के बारे में पूछें','नमुन्याबद्दल विचारा'],

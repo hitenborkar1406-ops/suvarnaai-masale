@@ -53,9 +53,6 @@ const translations = {
 const config=Store.config;
 const packs=config.packs;
 const locales=['en','hi','mr'];
-for(const [key,values] of Object.entries(checkoutCopy)){
-  locales.forEach((id,i)=>translations[id][key]=values[i]);
-}
 Object.assign(translations.en,{
   lead:'The garam masala my friends loved in my school tiffin, made by my mum Suvarna in Nagpur.',
   prices:'Packs & prices', view:'View packs', from:'From', faq:'FAQs', contact:'Enquire',
@@ -199,6 +196,9 @@ Object.assign(translations.hi,{
   f7:'मेरी जानकारी किसे मिलती है?',r7:'संदेश आपके डिवाइस पर तैयार होता है। चैट खोलने पर ड्राफ़्ट WhatsApp को मिलता है। भेजने पर वह सुवर्णाई तक पहुँचता है। कॉपी या शेयर करते समय पाने वाले का नाम जाँचें।'
 });
 
+for(const [key,values] of Object.entries(checkoutCopy)){
+  locales.forEach((id,i)=>translations[id][key]=values[i]);
+}
 const $ = s => document.querySelector(s);
 const options = [...document.querySelectorAll('.options button')];
 const qty = Store.cart();
@@ -408,8 +408,7 @@ function update(){
   if(grams)lines.push(totalLabel+' — '+rupees(total));
   if($('#ingredients').checked)lines.push(t.ingredientLine);
   if($('#sample').checked){
-    lines.push(t.sampleLine+(config.sample.price==null?'':' '+rupees(config.sample.price)));
-    if(config.sample.price!=null)lines.push(t.sampleNote+' · '+t.arrange);
+    lines.push(t.sampleLine+(config.sample.price==null?'':' '+rupees(config.sample.price)+' · '+t.arrange));
     rows.push('<div class="productRow">'+t.sampleOnly+'</div>');
   }
   if(!grams && !rows.length && method==='ask')rows.push('<div class="productRow">'+t.quoteOnly+'</div>');
@@ -446,6 +445,7 @@ function render(){
   payments();
   $('#cartStatus').textContent='';
   $('#pickup').parentElement.hidden=!config.pickup;
+  if(!config.sample.enabled)$('#sample').checked=false;
   $('.sample').hidden=$('#sample').parentElement.hidden=!config.sample.enabled;
   $('#sampleNote').textContent=!config.sample.enabled?'':config.sample.price===null?t.sampleAsk:t.sampleNote+' · '+rupees(config.sample.price)+' · '+t.arrange;
   $('#tradeStrip').innerHTML=config.bulkGrams.map(g=>`<a href="bulk/?grams=${g}">${g===1000?'1 kg':weight(g)} · ${t.quote} ↗</a>`).join('');
@@ -522,8 +522,8 @@ $('#swap').onclick=()=>{
 $('#continue').onclick=()=>{
   if(!qty.some(Boolean) && !$('#sample').checked)setMethod('ask');
 };
-$('.bulk').onclick=()=>{mode=1;setMethod('ask')};
-$('.sample').onclick=()=>{$('#sample').checked=true;setMethod('ask')};
+$('.bulk').onclick=()=>{if($('.bulk').getAttribute?.('href')==='bulk/')return;mode=1;setMethod('ask')};
+$('.sample').onclick=()=>{if($('.sample').getAttribute?.('href')==='samples/')return;$('#sample').checked=true;setMethod('ask')};
 $('#sample').onchange=update;
 $('#ingredients').onchange=update;
 $('#whatsapp').onclick=()=>{
@@ -557,6 +557,10 @@ $('#sun').setAttribute('d',Array.from({length:48},(_,i)=>{
   const a=i*Math.PI/24,r=i%2?71:80;
   return (i?'L':'M')+(80+Math.cos(a)*r)+' '+(80+Math.sin(a)*r)
 }).join('')+'Z');
+if(typeof location!=='undefined'){
+  const code=new URLSearchParams(location.search).get('ref');
+  if(code && code===config.referral && Object.hasOwn(config.discounts,code))$('#coupon').value=code;
+}
 const savedLanguage=Store.read('language','en');
 $('#language').value=locales.includes(savedLanguage)?savedLanguage:'en';
 render();

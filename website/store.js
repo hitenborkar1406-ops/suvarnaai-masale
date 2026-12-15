@@ -13,7 +13,7 @@ const Store = (() => {
     // Exact PIN -> {fee: rupees, eta: [English, Hindi, Marathi]}. Null fee means ask.
     zones:{}, closedPins:[], restrictToZones:false,
     // Public code -> {minimum: rupees, percent: number from 1 to 100}.
-    discounts:{},
+    discounts:{}, referral:null,
     // Code -> {packed: ISO date, bestBefore: ISO date, storage: [en,hi,mr]}.
     batches:{}, ingredients:null, allergens:null, announcement:null
   };
