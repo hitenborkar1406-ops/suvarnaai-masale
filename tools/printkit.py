@@ -1,4 +1,4 @@
-"""Build the launch guide from the repo root with Python, ReportLab, FontTools and Pillow with RAQM.
+"""Build the launch guide from the repo root with Python and ReportLab.
 Install static fonts as in README.md."""
 from reportlab.pdfgen.canvas import Canvas
 from reportlab import rl_config
@@ -7,20 +7,11 @@ from reportlab.lib.colors import HexColor as C
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.utils import ImageReader
-from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
-from io import BytesIO
 import os
 F=Path(os.getenv("FONT_ROOT","/usr/share/fonts/truetype/artifacts"))
 for k,p in [('d','dm-sans/DMSans_400Regular'),('b','dm-sans/DMSans_700Bold'),('f','fraunces/Fraunces_700Bold')]:
     fm.registerFont(TTFont(k,str(F/(p+'.ttf'))))
-def dev(text,size):
-    font=ImageFont.truetype(str(F/'eczar/Eczar_700Bold.ttf'),size*8)
-    x,y,r,b=font.getbbox(text)
-    img=Image.new('RGBA',(r-x+10,b-y+10))
-    ImageDraw.Draw(img).text((5-x,5-y),text,font=font,fill='#822510')
-    return ImageReader(img),img.width/8,img.height/8
 red='#8c2412'; brown='#411910'; gold='#ffbd39';cream='#fff6df';line='#dabfa4'
 def rect(x,y,w,h,col):
     c.setFillColor(C(col));c.rect(x,y,w,h,stroke=0,fill=1)

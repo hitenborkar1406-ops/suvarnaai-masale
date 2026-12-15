@@ -63,9 +63,9 @@ test('Samples are optional and do not require any packs',()=>{
   const {nodes:n,options}=load();
   n['#sample'].checked=false; n['#sample'].onchange();
   assert.doesNotMatch(n['#msg'].textContent,/sample/);
-  n['.sample'].onclick();
+  n['#sample'].checked=true;n['#sample'].onchange();
   assert.match(n['#msg'].textContent,/sample/);
-  n['.bulk'].onclick();
+  options[1].onclick();
   assert.equal(options[1]['aria-pressed'],'true');
   assert.match(n['#msg'].textContent,/per kg/);
   assert.doesNotMatch(n['#msg'].textContent,/₹/);
@@ -175,7 +175,7 @@ test('Pickup and enquiry drafts omit hidden details, including notes from other 
 });
 test('Sample requests work without personal details or pack selections',()=>{
   const {nodes:n,openUrl}=load();
-  n['.sample'].onclick(); n['#whatsapp'].onclick();
+  n['#sample'].checked=true;n['#sample'].onchange(); n['#whatsapp'].onclick();
   assert.match(new URL(openUrl()).searchParams.get('text'),/sample/);
   assert.equal(n['#estimate'].hidden,true);
 });

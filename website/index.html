@@ -1,14 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SuvarnAai Masale · Garam Masala from Nagpur</title>
-<meta name="description" content="Explore SuvarnAai homemade garam masala in 50 g, 100 g and 250 g packs. Ask about samples, pickup and local delivery in Nagpur on WhatsApp.">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!--metadata-->
 <meta name="theme-color" content="#fff6df">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SuvarnAai Masale · Homemade garam masala from Nagpur">
-<meta property="og:description" content="From Suvarna’s kitchen to your tiffin. Compare three pack sizes and ask about samples or pickup in Nagpur.">
 <link rel="icon" href="dabba.svg" type="image/svg+xml">
 <link rel="preload" href="Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
 <script defer src="store.js"></script>
 <script defer src="checkout-copy.js"></script>
+<script defer src="shared.js"></script>
 <script defer src="site.js"></script>
 <style>
 @font-face{font-family:Fraunces;src:url(Fraunces_700Bold.woff);font-weight:700;font-display:swap}
@@ -37,8 +34,9 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 <body class="loading">
 <a href="#prices" class="skip" data-i="view">View packs</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dabba" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M22 15v-3a10 8 0 0 1 20 0v3M9 21q0-6 8-6h30q8 0 8 6v31q0 7-8 7H17q-8 0-8-7Z"/><path d="M6 23h52M10 35h44M10 47h44M15 23v29m34-29v29"/><path d="m32 25 2 3 4 1-4 1-2 3-2-3-4-1 4-1z" fill="currentColor" stroke="none"/></g></symbol></svg>
+<div id="announcement"></div>
 <header class="mast"><div class="wrap mastInner"><a href="#" class="brand"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><span>SuvarnAai<small>Masale</small></span></a>
-<nav><a href="#prices" data-i="prices"></a><a href="#shipping" data-i="shipping"></a><a href="#story" data-i="story"></a><a href="#faq" data-i="faq"></a></nav>
+<!--navigation-->
 <div class="navTools"><label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Language / भाषा"><option lang="en" value="en">English</option><option lang="mr" value="mr">मराठी</option><option lang="hi" value="hi">हिन्दी</option></select></label>
 <a href="#cart" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" id="bagLabel"></span><span id="bagCount" aria-live="polite">0</span></a>
 </div></div></header>
@@ -55,8 +53,8 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 <div class="actions">
   <a class="cta" href="#prices"><span data-i="view"></span><span id="from"></span></a>
   </div>
-  <div class="quick"><a class="sample" href="#shipping" data-i="ask"></a>
-  <a class="bulk" href="#shipping" data-i="bulk"></a></div></div>
+  <div class="quick"><a class="sample" href="samples/" data-i="ask"></a>
+  <a class="bulk" href="bulk/" data-i="bulk"></a></div></div>
 <figure><img src="masala.webp" srcset="masala-720.webp 720w, masala.webp 1254w"
   sizes="(max-width: 720px) min(85vw, 440px), min(42vw, 580px)" width="1254" height="1254"
   alt="Garam masala in a brass bowl beside a school tiffin" fetchpriority="high">
@@ -65,6 +63,7 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
   <div class="wrap">
     <h2 id="priceHeading" data-i="prices"></h2>
     <p data-i="sub"></p>
+    <!--finder-->
     <div id="packs"></div>
     <p id="cartStatus" role="status"></p>
     <div class="tradeStrip" id="tradeStrip"></div>
@@ -96,6 +95,7 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
   <div class="kicker" data-i="local"></div>
   <h2 id="shippingHeading" data-i="shipTitle"></h2>
   <p data-i="intro" class="shipIntro"></p>
+  <!--shippingLinks-->
   <div class="checkoutGrid">
     <div class="detailsPane">
       <fieldset class="methods">
@@ -116,15 +116,15 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
       <div id="recipient" hidden>
         <h3 data-i="recipient"></h3>
         <div class="fieldGrid">
-          <label><span data-i="fullName"></span><input id="fullName" type="text" autocomplete="shipping name" maxlength="60" required aria-describedby="fullNameError"><small id="fullNameError"></small></label>
-          <label><span data-i="mobile"></span><input id="mobile" type="tel" inputmode="tel" autocomplete="shipping tel" maxlength="18" required aria-describedby="mobileError"><small id="mobileError"></small></label>
+          <label><span data-i="fullName"></span><input id="fullName" type="text" autocomplete="shipping name" maxlength="60" required aria-invalid="false"><small id="fullNameError"></small></label>
+          <label><span data-i="mobile"></span><input id="mobile" type="tel" inputmode="tel" autocomplete="shipping tel" maxlength="18" required aria-invalid="false"><small id="mobileError"></small></label>
         </div>
         <div id="addressFields" hidden>
           <h3 data-i="addressTitle"></h3>
           <div class="fieldGrid">
-            <label class="full"><span data-i="street"></span><input id="street" autocomplete="shipping address-line1" maxlength="110" required aria-describedby="streetError"><small id="streetError"></small></label>
-            <label><span data-i="area"></span><input id="area" autocomplete="shipping address-line2" maxlength="55" required aria-describedby="areaError"><small id="areaError"></small></label>
-            <label><span data-i="pin"></span><input id="pin" type="text" inputmode="numeric" autocomplete="shipping postal-code" maxlength="7" required aria-describedby="pinError"><small id="pinError"></small></label>
+            <label class="full"><span data-i="street"></span><input id="street" autocomplete="shipping address-line1" maxlength="110" required aria-invalid="false"><small id="streetError"></small></label>
+            <label><span data-i="area"></span><input id="area" autocomplete="shipping address-line2" maxlength="55" required aria-invalid="false"><small id="areaError"></small></label>
+            <label><span data-i="pin"></span><input id="pin" type="text" inputmode="numeric" autocomplete="shipping postal-code" maxlength="7" required aria-invalid="false"><small id="pinError"></small></label>
             <label class="full"><span data-i="landmark"></span><input id="landmark" maxlength="60" autocomplete="off"></label>
           </div>
           <button type="button" class="plain" id="checkPin" data-i="check"></button>
@@ -170,12 +170,14 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
     </aside>
   </div>
 </section>
+<!--highlights-->
 <section id="story" class="band">
   <div class="wrap">
     <img src="tiffin.webp" srcset="tiffin-600.webp 600w, tiffin.webp 1040w" sizes="(max-width: 720px) 86vw, min(42vw, 580px)" alt="" width="1040" height="693" loading="lazy">
-    <div><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><h2 data-i="title"></h2><p data-i="body"></p></div>
+    <div><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><h2 data-i="title"></h2><p data-i="body"></p><!--story--></div>
   </div>
 </section>
+<!--invitations-->
 <section id="faq" class="wrap split" aria-labelledby="faqTitle">
   <div><div class="kicker" data-i="brand"></div><h2 id="faqTitle" data-i="questions"></h2></div>
   <div>
@@ -188,9 +190,5 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
     <details><summary data-i="f4"></summary><p data-i="r4"></p></details>
   </div>
 </section></main>
-<footer class="siteFoot"><div class="wrap footInner">
-  <div><a href="#" class="brand"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><span>SuvarnAai<small>Masale</small></span></a><p lang="mr">आईच्या हातची सोनेरी चव</p></div>
-  <div><a href="#prices" data-i="prices"></a><a href="#shipping" data-i="shipTitle"></a><a href="#faq" data-i="questions"></a></div>
-  <div><strong data-i="support"></strong><span data-i="city"></span><a id="footPhone"></a><a id="chat" target="_blank" rel="noopener noreferrer" data-i="chat"></a></div>
-</div></footer>
+<!--footer-->
 </body></html>

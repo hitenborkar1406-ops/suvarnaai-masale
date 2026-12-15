@@ -55,8 +55,8 @@ function enquiry(kind){
 }
 page('bulk',['For restaurants & kitchens','रेस्तराँ और रसोई के लिए','हॉटेल व खानावळींसाठी'],'Garam masala for restaurants, hotels, caterers, cloud kitchens and tiffin services in Nagpur.',
   intro(['Compare a trial dish before committing to a larger pack. Tell us how often you cook so we can discuss pack sizes, lead time and a supply schedule.','बड़ा पैक लेने से पहले एक डिश में आज़माएँ। अपने इस्तेमाल के अनुसार पैक, समय और नियमित सप्लाई की बात करें।','मोठे पाकीट घेण्याआधी एका पदार्थात वापरा. तुमच्या वापरानुसार वजन, वेळ आणि पुरवठा ठरवूया.'])+
-  para('500 g · 1 kg · Custom quantities on request','500 ग्राम · 1 किलो · अन्य मात्रा पूछें','500 ग्रॅम · 1 किलो · इतर प्रमाणासाठी विचारा')+enquiry('bulk'),'lead');
-const terms=Object.entries(config.trade).filter(([,value])=>value!=null).map(([key,value])=>para(...value)).join('');
+  para('500 g · 1 kg · Custom quantities on request','500 ग्राम · 1 किलो · अन्य मात्रा पूछें','500 ग्रॅम · 1 किलो · इतर प्रमाणासाठी विचारा')+link('../partner/',labels.partner)+enquiry('bulk'),'lead');
+const terms=Object.values(config.trade).filter(Boolean).map(value=>para(...value)).join('');
 page('partner',['Become a retail partner','विक्रेता बनें','विक्रेता व्हा'],'Wholesale garam masala in Nagpur for kirana stores, flour mills and distributors.',
   intro(['Tell us about your shop, mill or distribution area. Ask which packs are available, how to trial a small order and what wholesale terms apply. Registration is a request for a conversation.','दुकान, चक्की या वितरण क्षेत्र बताएँ। उपलब्ध पैक, छोटी शुरुआत और थोक शर्तें पूछें। यह बातचीत के लिए अनुरोध है।','दुकान, गिरणी किंवा वितरण क्षेत्र सांगा. उपलब्ध पाकिटे, छोटी सुरुवात व घाऊक अटी विचारा. ही चर्चेसाठी विनंती आहे.'])+terms+enquiry('partner'),'lead');
 page('samples',labels.samples,'Request a garam masala sample in Nagpur for your home, kitchen or shop.',

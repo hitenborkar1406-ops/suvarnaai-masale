@@ -9,9 +9,18 @@ const base=process.env.SITE_URL?.trim().replace(/\/+$/,'')||'';
 const publish=process.env.INDEX_SITE==='true';
 if(base){
   const url=new URL(base);
-  if(url.protocol!=='https:'||url.search||url.hash||url.username||url.password||url.href!==base+'/')throw Error('Use an HTTPS site URL without query or hash');
+  if(url.protocol!=='https:'||url.search||url.hash||url.username||url.password||url.href.replace(/\/$/,'')!==base)throw Error('Use an HTTPS site URL without query or hash');
 }
 if(publish&&!base)throw Error('Set SITE_URL before enabling indexing');
+if(!config.payments.includes('chat')||config.payments.some(k=>!['chat','upi','cash'].includes(k)))throw Error('Check payment preferences');
+for(const [pin,zone] of Object.entries(config.zones)){
+  if(!/^[1-9]\d{5}$/.test(pin)||!(zone.fee===null||Number.isInteger(zone.fee)&&zone.fee>=0))throw Error('Check zone '+pin);
+}
+for(const [id,record] of Object.entries(config.batches)){
+  if(!/^[A-Z0-9_-]{1,40}$/.test(id)||!Array.isArray(record.storage)||record.storage.length!==3||
+    ![record.packed,record.bestBefore].every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&new Date(d).toISOString().startsWith(d))||
+    record.packed>record.bestBefore)throw Error('Check verified batch '+id);
+}
 if(config.packs.length!==3||config.packs.some(p=>!Number.isInteger(p.price)||p.price<=0))throw Error('Check all three retail prices');
 const write=(file,data)=>{
   const dest=path.join('dist',file);
@@ -30,6 +39,7 @@ function metadata(slug,title,description){
   return `<title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 <meta name="robots" content="${publish?'index,follow':'noindex,nofollow'}">
+<link rel="manifest" href="${slug?'../':'./'}app.webmanifest">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SuvarnAai Masale">
@@ -42,21 +52,20 @@ const css=home.match(/<style>([\s\S]*?)<\/style>/)[1];
 const logo=home.match(/<svg width="0"[\s\S]*?<\/svg>/)[0];
 const header=home.match(/<header[\s\S]*?<\/header>/)[0];
 const nav=layout('./');
-const main=home
- .replace(/<title>[\s\S]*?<link rel="icon"/,metadata('','Homemade garam masala in Nagpur | SuvarnAai Masale','Explore Suvarna’s homemade Maharashtrian garam masala. Compare packs, request samples and enquire about supply in Nagpur.')+'<meta name="theme-color" content="#fff6df"><link rel="icon"')
- .replace('<script defer src="site.js">','<script defer src="shared.js"></script><script defer src="site.js">')
- .replace('<header','<div id="announcement"></div><header')
- .replace(/<nav>.*?<\/nav>/,nav.nav)
- .replace(/<footer[\s\S]*?<\/footer>/,nav.footer)
- .replace('<a class="sample" href="#shipping"','<a class="sample" href="samples/"')
- .replace('<a class="bulk" href="#shipping"','<a class="bulk" href="bulk/"')
- .replace('<div id="packs">',link('guide/',labels.guide,'guideLink')+'<div id="packs">')
- .replace('<section id="story"',highlights()+'<section id="story"')
- .replace('<p data-i="body"></p>','<p data-i="body"></p>'+link('story/',labels.story))
- .replace('<section id="faq"',invitations()+'<section id="faq"')
- .replace('<div class="checkoutGrid">','<div class="actions shippingLinks">'+link('shipping/',labels.shipping)+link('contact/',labels.contact)+'</div><div class="checkoutGrid">');
+const slots={
+  metadata:metadata('','Homemade garam masala in Nagpur | SuvarnAai Masale','Explore Suvarna’s homemade garam masala. Compare packs, request samples and enquire about supply in Nagpur.'),
+  navigation:nav.nav,footer:nav.footer,
+  finder:link('guide/',labels.guide,'guideLink'),
+  highlights:highlights(),story:link('story/',labels.story),invitations:invitations(),
+  shippingLinks:'<div class="actions shippingLinks">'+link('shipping/',labels.shipping)+link('contact/',labels.contact)+'</div>'
+};
+const main=Object.entries(slots).reduce((doc,[key,value])=>{
+  const token='<!--'+key+'-->';
+  if(!doc.includes(token))throw Error('Missing home slot '+key);
+  return doc.replace(token,()=>value);
+},home);
 const sub=layout('../');
-const subHeader=header.replace(/<nav>.*?<\/nav>/,sub.nav)
+const subHeader=header.replace('<!--navigation-->',sub.nav)
  .replace('href="#"','href="../"').replace('href="#cart"','href="../#cart"')
  .replace('<span class="sr" id="bagLabel"></span>',tr(...labels.cart))
  .replace('<span id="bagCount" aria-live="polite">0</span>','');
@@ -71,7 +80,7 @@ ${script?`<script defer src="../${script}.js"></script>`:''}</head>
 <body data-root="../"><a class="skip" href="#pageTitle">${tr(...title)}</a>${logo}${subHeader}
 <main class="wrap page"><div class="kicker">SuvarnAai · Nagpur</div>
 <h1 id="pageTitle" tabindex="-1">${tr(...title)}</h1>${body}
-<noscript><p><a href="${chat}">WhatsApp +91 82086 68789</a></p></noscript></main>${sub.footer}</body></html>`;
+<noscript><p><a href="${chat}">WhatsApp +${config.phone}</a></p></noscript></main>${sub.footer}</body></html>`;
 }
 for(const filename of fs.readdirSync('website')){
   if(/\.(css|js|woff|svg|webp|txt|jpg|png|avif)$/.test(filename))
@@ -80,6 +89,11 @@ for(const filename of fs.readdirSync('website')){
 const target=JSON.parse(fs.readFileSync('print/card-target.json','utf8')).url;
 if(target!==chat && (!base||target!==base+'/card/'))throw Error('QR does not match SITE_URL. Regenerate the card.');
 for(const ext of ['pdf','png'])write('card.'+ext,fs.readFileSync('print/SuvarnAai-Card.'+ext));
+write('app.webmanifest',JSON.stringify({
+  name:'SuvarnAai Masale',short_name:'SuvarnAai',start_url:'./',scope:'./',
+  display:'standalone',theme_color:'#721909',background_color:'#fff7e6',
+  icons:[192,512].map(size=>({src:'icon-'+size+'.png',sizes:size+'x'+size,type:'image/png'}))
+}));
 write('base.css',css);
 write('index.html',main);
 for(const [slug,data] of Object.entries(pages))write(slug+'/index.html',render(slug,data));

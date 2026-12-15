@@ -9,7 +9,7 @@
     $('leadText').textContent='';
     $('sendLead').removeAttribute('href');
     $('formError').textContent='';
-    for(const el of form.elements)el.removeAttribute('aria-invalid');
+    for(const el of form.elements){el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')}
   };
   form.addEventListener('input',hide);
   window.addEventListener('translated',hide);
