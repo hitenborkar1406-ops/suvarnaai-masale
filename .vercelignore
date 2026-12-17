@@ -1,0 +1,12 @@
+private/
+.aws/
+.codex/
+.agents/
+.env*
+dist/
+node_modules/
+guide/
+*.md
+tools/*.py
+tools/*.txt
+**/__pycache__/

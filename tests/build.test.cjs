@@ -6,13 +6,13 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const pages=require('../tools/pages.cjs');
 const {config}=require('../website/store.js');
-function build(t,url='',index=false){
+function build(t,url='',index=false,hostEnv={}){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'suvarnaai-build-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   for(const sub of ['website','tools','print'])fs.cpSync(sub,path.join(dir,sub),{recursive:true});
   fs.writeFileSync(path.join(dir,'print/card-target.json'),JSON.stringify({url:'https://wa.me/'+config.phone}));
   const result=spawnSync(process.execPath,['tools/build.cjs'],{
-    cwd:dir,env:{...process.env,SITE_URL:url,INDEX_SITE:String(index)},encoding:'utf8'
+    cwd:dir,env:{...process.env,VERCEL_ENV:'',VERCEL_PROJECT_PRODUCTION_URL:'',...hostEnv,SITE_URL:url,INDEX_SITE:String(index)},encoding:'utf8'
   });
   return {result,read:file=>fs.readFileSync(path.join(dir,'dist',file),'utf8')};
 }
@@ -42,6 +42,16 @@ test('Deployment subpaths are preserved in sitemap, robots and canonical tags',t
     assert.ok(sitemap.includes('<loc>'+target+'</loc>'));
     assert.ok(read(slug+'/index.html').includes('rel="canonical" href="'+target+'"'));
   }
+});
+test('Use the stable Vercel domain for production only and respect an explicit site URL',t=>{
+  const env={VERCEL_ENV:'production',VERCEL_PROJECT_PRODUCTION_URL:'store.example.org'};
+  const live=build(t,'',false,env);
+  assert.equal(live.result.status,0,live.result.stderr);
+  assert.match(live.read('kitchen/index.html'),/rel="canonical" href="https:\/\/store\.example\.org\/kitchen\/"/);
+  assert.match(live.read('index.html'),/noindex,nofollow/);
+  const preview=build(t,'',false,{...env,VERCEL_ENV:'preview'});
+  assert.doesNotMatch(preview.read('index.html'),/rel="canonical"/);
+  assert.ok(build(t,'https://example.org',true,env).read('robots.txt').includes('https://example.org/sitemap.xml'));
 });
 test('Prevent accidental indexing with no public URL',t=>{
   assert.notEqual(build(t,'',true).result.status,0);

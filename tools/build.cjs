@@ -5,7 +5,8 @@ const pages=require('./pages.cjs');
 const {layout,labels,highlights,invitations,chat}=require('./layout.cjs');
 const {escape,tr,link}=require('./markup.cjs');
 const home=fs.readFileSync('website/index.html','utf8');
-const base=process.env.SITE_URL?.trim().replace(/\/+$/,'')||'';
+const productionHost=process.env.VERCEL_ENV==='production' && process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const base=process.env.SITE_URL?.trim().replace(/\/+$/,'')||(productionHost?'https://'+productionHost:'');
 const publish=process.env.INDEX_SITE==='true';
 if(base){
   const url=new URL(base);

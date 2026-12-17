@@ -46,7 +46,9 @@ Use the path to an installed Chromium-based browser if different. Browser tests 
 
 ## Hosting and search
 
-No public domain, deployment workflow or production server was verified. The GitHub repository is public. Pushing a branch does not configure hosting. No services or subscriptions are required for local use.
+For Vercel, import `hitenborkar1406-ops/suvarnaai-masale` on a team that supports commercial sites. Use the repository root and production branch `main`. Keep the defaults from [vercel.json](vercel.json). The build runs the Node tests, generates 15 pages and serves only `dist/`. The build needs no installed packages. The browser test suite runs separately in development.
+
+Keep Vercel system variables enabled. Production builds use the stable project domain from `VERCEL_PROJECT_PRODUCTION_URL` unless `SITE_URL` overrides it. Preview builds omit the automatic domain. Leave indexing disabled during pre-launch review. Use the production domain for sharing, check it while signed out and test a deep link like `/kitchen/`. Keep preview links and build logs protected.
 
 1. Copy [the environment example](.env.example) to a private .env file or set equivalent build variables on your host. Leave SITE_URL blank for local work and INDEX_SITE false during review. These two values are public build inputs. Load an env file explicitly using `node --env-file=.env tools/build.cjs` with a Node release supporting that option, or export the variables in the shell.
 2. Use the confirmed HTTPS base including any project subpath as SITE_URL. The build writes canonical links, Open Graph URLs, referral links, batch-friendly routes and sitemap.xml for that host. Product schema deliberately omits unverified offers and ratings. Until a domain is set, sharing includes the WhatsApp contact and recipe text. A manifest and local icons support home-screen use. There is no offline order cache. Keep checkout connected so pricing and stock settings update.
