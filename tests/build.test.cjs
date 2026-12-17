@@ -12,7 +12,7 @@ function build(t,url='',index=false,hostEnv={}){
   for(const sub of ['website','tools','print'])fs.cpSync(sub,path.join(dir,sub),{recursive:true});
   fs.writeFileSync(path.join(dir,'print/card-target.json'),JSON.stringify({url:'https://wa.me/'+config.phone}));
   const result=spawnSync(process.execPath,['tools/build.cjs'],{
-    cwd:dir,env:{...process.env,VERCEL_ENV:'',VERCEL_PROJECT_PRODUCTION_URL:'',...hostEnv,SITE_URL:url,INDEX_SITE:String(index)},encoding:'utf8'
+    cwd:dir,env:{...process.env,NETLIFY:'',VERCEL_ENV:'',VERCEL_PROJECT_PRODUCTION_URL:'',...hostEnv,SITE_URL:url,INDEX_SITE:String(index)},encoding:'utf8'
   });
   return {result,read:file=>fs.readFileSync(path.join(dir,'dist',file),'utf8')};
 }
@@ -52,6 +52,14 @@ test('Use the stable Vercel domain for production only and respect an explicit s
   const preview=build(t,'',false,{...env,VERCEL_ENV:'preview'});
   assert.doesNotMatch(preview.read('index.html'),/rel="canonical"/);
   assert.ok(build(t,'https://example.org',true,env).read('robots.txt').includes('https://example.org/sitemap.xml'));
+});
+test('Netlify production uses the main URL and ignores draft URLs',t=>{
+  const env={NETLIFY:'true',CONTEXT:'production',URL:'https://store.example.org/'};
+  const live=build(t,'',false,env);
+  assert.equal(live.result.status,0,live.result.stderr);
+  assert.ok(live.read('index.html').includes('rel="canonical" href="https://store.example.org/"'));
+  assert.ok(live.read('sitemap.xml').includes('<loc>https://store.example.org/kitchen/</loc>'));
+  assert.doesNotMatch(build(t,'',false,{...env,CONTEXT:'deploy-preview'}).read('index.html'),/rel="canonical"/);
 });
 test('Prevent accidental indexing with no public URL',t=>{
   assert.notEqual(build(t,'',true).result.status,0);

@@ -6,7 +6,8 @@ const {layout,labels,highlights,invitations,chat}=require('./layout.cjs');
 const {escape,tr,link}=require('./markup.cjs');
 const home=fs.readFileSync('website/index.html','utf8');
 const productionHost=process.env.VERCEL_ENV==='production' && process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const base=process.env.SITE_URL?.trim().replace(/\/+$/,'')||(productionHost?'https://'+productionHost:'');
+const netlifyUrl=process.env.NETLIFY==='true' && process.env.CONTEXT==='production' && process.env.URL;
+const base=(process.env.SITE_URL?.trim()||netlifyUrl||(productionHost?'https://'+productionHost:'')).replace(/\/+$/,'');
 const publish=process.env.INDEX_SITE==='true';
 if(base){
   const url=new URL(base);

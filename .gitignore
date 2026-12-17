@@ -1,5 +1,6 @@
 private/
 .vercel/
+.netlify/
 .env*
 __pycache__/
 .DS_Store
