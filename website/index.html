@@ -38,20 +38,21 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
 <header class="mast"><div class="wrap mastInner"><a href="#" class="brand"><svg class="logo" aria-hidden="true"><use href="#dabba"/></svg><span>SuvarnAai<small>Masale</small></span></a>
 <!--navigation-->
 <div class="navTools"><label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Language / भाषा"><option lang="en" value="en">English</option><option lang="mr" value="mr">मराठी</option><option lang="hi" value="hi">हिन्दी</option></select></label>
-<a href="#cart" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" id="bagLabel"></span><span id="bagCount" aria-live="polite">0</span></a>
+<a href="#cart" class="bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="sr" id="bagLabel"></span><span id="bagCount">0</span></a>
 </div></div></header>
 <main><section class="wrap hero"><div>
 <div class="kicker" data-i="place">Homemade in Nagpur</div>
 <h1><span data-i="a">Garam</span> <span data-i="b">Masala</span></h1>
 <div class="motto" data-i="tagline">Made by Aai. Loved around the table.</div>
 <p class="lead" data-i="lead">The garam masala my friends loved in my school tiffin, made by my mum Suvarna in Nagpur.</p>
-<p class="packLine" id="packLine">One blend · 50 g · 100 g · 250 g</p>
+<div class="packLine" id="packLine" role="group"></div>
 <div class="fallback">
   <p>For prices, samples and pickup in Nagpur</p>
   <p><a href="tel:+918208668789">+91 82086 68789</a> · <a href="https://wa.me/918208668789">WhatsApp</a></p>
 </div>
 <div class="actions">
-  <a class="cta" href="#prices"><span data-i="view"></span><span id="from"></span></a>
+  <a class="cta" href="#prices"><span data-i="view"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <a class="heroGuide" href="guide/" data-i="finder"></a>
   </div>
   <div class="quick"><a class="sample" href="samples/" data-i="ask"></a>
   <a class="bulk" href="bulk/" data-i="bulk"></a></div></div>
@@ -65,14 +66,10 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
     <p data-i="sub"></p>
     <!--finder-->
     <div id="packs"></div>
-    <p id="cartStatus" role="status"></p>
+    <p class="sr" id="cartStatus" role="status"></p>
     <div class="tradeStrip" id="tradeStrip"></div>
-    <div class="saving" id="saving" hidden>
-      <span id="suggestion" aria-live="polite"></span>
-      <button type="button" id="swap"></button>
-    </div>
     <div class="summary">
-      <div><span data-i="total"></span><strong id="cost" aria-live="polite"></strong></div>
+      <div><span data-i="total"></span><strong id="cost"></strong></div>
       <a href="#cart" class="cta" id="continue"></a>
     </div>
     <p class="fine" data-i="terms"></p>
@@ -83,10 +80,15 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{letter-spacing:0;line-height:1.2}h
   <p id="empty" data-i="empty"></p>
   <div id="basketRows"></div>
   <div id="basketTools" hidden>
+    <div class="saving" id="saving" hidden>
+      <span id="suggestion" aria-live="polite"></span>
+      <button type="button" id="swap"></button>
+    </div>
+
     <button class="plain" id="emptyCart" data-i="clear"></button>
-    <label class="entry"><span data-i="coupon"></span><input type="text" maxlength="32" id="coupon" spellcheck="false" autocapitalize="characters"></label>
+    <label id="couponField" for="coupon" class="entry" hidden><span data-i="coupon"></span><input type="text" maxlength="32" id="coupon" spellcheck="false" autocapitalize="characters"></label>
     <p id="couponStatus" role="status"></p>
-    <div class="bill"><span data-i="total"></span><strong id="cartNet" aria-live="polite"></strong></div>
+    <div class="bill"><span data-i="total"></span><strong id="cartNet"></strong></div>
   </div>
   <div class="actions"><a class="cta" href="#shipping" id="checkout" data-i="next"></a><a href="#prices" data-i="view" class="plain"></a></div>
 </section>

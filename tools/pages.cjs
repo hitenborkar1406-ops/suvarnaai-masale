@@ -95,7 +95,7 @@ page('guide',['Find your masala pack','अपना पैक चुनें','
   field('meals',['Meals cooked per week','सप्ताह में कितनी बार खाना बनता है','आठवड्यातील जेवणांची संख्या'],'type="number" required min="1" max="1000" value="14"')+
   field('uses',['Meals using masala per week','सप्ताह में कितनी बार मसाला डालते हैं','आठवड्यात किती वेळा मसाला वापरता'],'type="number" min="1" max="1000" required value="5"')+
   field('grams',['Grams per person per use','प्रति व्यक्ति हर बार ग्राम','प्रत्येक वेळी प्रति व्यक्ती ग्रॅम'],'type="number" required min="0.01" max="100" step=".01" value="1"')+
-  '</div><button class="cta">'+tr('Calculate','गणना करें','हिशेब करा')+'</button><p id="plan" class="message" role="status"></p><a id="recommended" class="textLink" hidden></a></form>'+
+  '</div><button class="cta">'+tr('Calculate','गणना करें','हिशेब करा')+'</button><p id="plan" class="message" role="status"></p><div class="planActions"><button id="addPlan" class="cta" type="button" hidden>'+tr('Add to cart','कार्ट में डालें','कार्टमध्ये ठेवा')+'</button><a id="recommended" class="textLink" hidden></a></div><p id="planStatus" role="status"></p></form>'+
   block(['Refill reminder','दोबारा खरीदने की याद','पुन्हा घेण्याची आठवण'],['Pick a date and import the file into your calendar. Only your calendar manages the reminder.','तारीख चुनकर फ़ाइल अपने कैलेंडर में जोड़ें। केवल आपका कैलेंडर याद दिलाता है।','तारीख निवडा आणि फाइल कॅलेंडरमध्ये जोडा. केवळ तुमचे कॅलेंडर आठवण करून देईल.'])+
   '<form id="refill" action="./" method="get"><div class="formGrid">'+field('day',['Reminder date','तारीख','तारीख'],'type="date" required')+'</div><button class="cta">'+tr('Download reminder','रिमाइंडर डाउनलोड करें','आठवण डाउनलोड करा')+'</button></form>','finder');
 const recipes=require('./recipes.cjs');

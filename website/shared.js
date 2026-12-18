@@ -7,9 +7,30 @@
   const original=elements.map(el=>el.textContent);
   const root=document.body.dataset.root||'./';
   const target='https://wa.me/'+Store.config.phone;
+  const links=[...document.querySelectorAll('nav a')];
+  function markLocation(){
+    const section=location.hash.startsWith('#pack-')?'#prices':location.hash;
+    for(const link of links){
+      const current=link.pathname===location.pathname && link.hash===section;
+      if(current)link.setAttribute('aria-current',section?'location':'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function refreshCart(){
+    // On the shop page the checkout renders its own count, even without storage.
+    if(document.querySelector('#cart'))return;
+    document.querySelector('#bagCount').textContent=Store.cart().reduce((sum,n)=>sum+n,0);
+  }
+  window.addEventListener('hashchange',markLocation);
+  window.addEventListener('pageshow',refreshCart);
+  window.addEventListener('storage',e=>{if(!e.key||e.key==='aai.cart')refreshCart()});
+  markLocation();
+  refreshCart();
   function translate(){
     const lang=picker.value,index=locales.indexOf(lang);
     document.documentElement.lang=lang;
+    document.querySelector('.primary').ariaLabel=['Main','मुख्य','मुख्य'][index];
+    document.querySelector('.dock').ariaLabel=['Quick links','त्वरित लिंक','द्रुत दुवे'][index];
     Store.save('language',lang);
     elements.forEach((el,i)=>el.textContent=lang==='en'?original[i]:el.dataset[lang]);
     const refer=document.querySelector('#refer');

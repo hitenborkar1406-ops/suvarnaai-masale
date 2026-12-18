@@ -24,7 +24,7 @@ function load(){
   const document={body:{classList:{remove(){}}},documentElement:{},querySelector:s=>nodes[s]??=element(),querySelectorAll:s=>s==='[data-i]'?fields:options};
   let stored,shared,opened;
   const navigator={clipboard:{writeText:async text=>{stored=text}},share:async ({text})=>{shared=text}};
-  vm.runInNewContext(js,{document,navigator,window:{open(url){opened=url}}});
+  vm.runInNewContext(js,{document,navigator,window:{addEventListener(){},open(url){opened=url}}});
   return {nodes,fields,document,options,read:()=>stored,shared:()=>shared,openUrl:()=>opened};
 }
 test('All nine enquiry combinations render and copy unique messages',async()=>{
@@ -214,7 +214,7 @@ test('A same-weight saving only applies after the buyer chooses to switch',()=>{
     assert.match(n['#cost'].textContent,/₹270 · 250/);
     assert.equal(n['#saving'].hidden,true);
     assert.equal(n['#bagCount'].textContent,1);
-    assert.equal(n['#continue'].focused,true);
+    assert.equal(n['#checkout'].focused,true);
     n['#whatsapp'].onclick();
     const message=new URL(openUrl()).searchParams.get('text');
     assert.match(message,/1 × 250 .*₹270/);

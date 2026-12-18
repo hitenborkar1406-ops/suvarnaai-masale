@@ -103,8 +103,10 @@ function details(lines){
   lines.push(method==='ask'?t.end:t[method+'End']);
 }
 // Suggest an exact-weight alternative only. Never replace the buyer's pack sizes automatically.
-function cheaperPacks(grams, total){
+function cheaperPacks(grams, total, coupon){
   const [small,medium,large]=packs;
+  const net=amount=>Store.quote(amount,'ask','',coupon).net;
+  const current=net(total);
   let best=null;
   for(let l=0;l<=99 && l*large.grams<=grams;l++){
     const rest=grams-l*large.grams;
@@ -113,19 +115,21 @@ function cheaperPacks(grams, total){
       if(!Number.isInteger(n) || n>99)continue;
       const cost=n*small.price+m*medium.price+l*large.price;
       if((n&&!small.enabled)||(m&&!medium.enabled)||(l&&!large.enabled))continue;
-      if(cost<total && (!best || cost<best.cost))best={counts:[n,m,l],cost};
+      if(cost>=total)continue;
+      const after=net(cost);
+      if(after<current && (!best || after<best.cost))best={counts:[n,m,l],cost:after,saving:current-after};
     }
   }
   return best;
 }
 let alternative;
 function showAlternative(grams,total){
-  alternative=grams ? cheaperPacks(grams,total) : null;
+  alternative=grams ? cheaperPacks(grams,total,readField('coupon').toUpperCase()) : null;
   $('#saving').hidden=!alternative;
   if(!alternative)return;
   const packList=alternative.counts.map((n,i)=>n ? n+' × '+weight(packs[i].grams) : '').filter(Boolean);
   $('#suggestion').textContent=t.offer+' · '+packList.join(' + ')+' — '+rupees(alternative.cost);
-  $('#swap').textContent=t.save+' '+rupees(total-alternative.cost);
+  $('#swap').textContent=t.save+' '+rupees(alternative.saving);
 }
 function change(i,amount){
   qty[i]=packs[i].enabled?Math.max(0,Math.min(99,qty[i]+amount)):0;
@@ -138,8 +142,8 @@ function cartRows(count){
   $('#basketRows').innerHTML=packs.map((pack,i)=>qty[i]?`
     <div class="cartRow"><div><strong>${weight(pack.grams)} · ${rupees(pack.price*qty[i])}</strong>
     <button class="plain" id="delete${i}" aria-label="${t.removeItem} ${weight(pack.grams)}">${t.removeItem}</button></div>
-    <div class="counter"><button id="less${i}" aria-label="${t.remove} ${weight(pack.grams)}">−</button>
-    <output>${qty[i]}</output><button id="more${i}" aria-label="${t.add} ${weight(pack.grams)}" ${qty[i]===99?'disabled':''}>+</button></div></div>`:'').join('');
+    <div class="counter"><button id="less${i}" aria-label="${t.cart} · ${t.remove} ${weight(pack.grams)}">−</button>
+    <span>${qty[i]}</span><button id="more${i}" aria-label="${t.cart} · ${t.add} ${weight(pack.grams)}" ${qty[i]===99?'disabled':''}>+</button></div></div>`:'').join('');
   qty.forEach((n,i)=>{
     if(!n)return;
     for(const [key,delta] of [['delete',-n],['less',-1],['more',1]]){
@@ -186,6 +190,7 @@ function payments(){
   el.innerHTML=allowed.map(k=>`<option value="${k}">${paymentName(k)}</option>`).join('');
   el.value=allowed.includes(prev)?prev:allowed[0];
 }
+let savedCart=qty.join('|'), lastOffer;
 function update(){
   let total=0,grams=0;
   const count=qty.reduce((sum,n)=>sum+n,0);
@@ -195,6 +200,7 @@ function update(){
   packs.forEach((pack,i)=>{
     const n=qty[i];
     $('#count'+i).textContent=n;
+    $('#counter'+i).hidden=!n || !pack.enabled;
     $('#add'+i).hidden=!!n;
     $('#inCart'+i).hidden=!n;
     $('#minus'+i).disabled=n===0;
@@ -223,10 +229,14 @@ function update(){
     rows.push('<div class="productRow">'+t.sampleOnly+'</div>');
   }
   if(!grams && !rows.length && method==='ask')rows.push('<div class="productRow">'+t.quoteOnly+'</div>');
-  if(lastCart!==cartKey){
+  const offerKey=[lang,total,grams,readField('coupon')].join('|');
+  if(lastOffer!==offerKey){
     showAlternative(grams,total);
+    lastOffer=offerKey;
+  }
+  if(lastCart!==cartKey){
     cartRows(count);
-    Store.persist(qty);
+    if(qty.join('|')!==savedCart && Store.persist(qty))savedCart=qty.join('|');
     $('#items').innerHTML=rows.join('');
     lastCart=cartKey;
   }
@@ -263,28 +273,30 @@ function render(){
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
   $('.hero img').alt=t.imageAlt;
   document.title=t.brand+' · '+t.a+' '+t.b+' · '+t.city;
-  $('#packLine').textContent=[t.packLine,...packs.map(p=>weight(p.grams))].join('  ·  ');
+  $('#couponField').hidden=!Object.keys(config.discounts).length;
+  $('#packLine').setAttribute('aria-label',t.packLine);
+  $('#packLine').innerHTML=packs.filter(p=>p.enabled).map(p=>
+    `<a href="#pack-${p.grams}"><span>${weight(p.grams)}</span> <strong>${rupees(p.price)}</strong></a>`
+  ).join('') || t.sold;
   const bestRate=Math.min(...packs.filter(p=>p.enabled).map(p=>p.price/p.grams));
-  const lowest = rupees(Math.min(...packs.filter(p=>p.enabled).map(p=>p.price)));
-  $('#from').textContent = !packs.some(p=>p.enabled)?t.sold:lang==='en' ? t.from+' '+lowest : lowest+' '+t.from;
   $('#packs').innerHTML = packs.map((pack,i)=>`
-    <article class="pack" id="pack-${pack.grams}">
-      <div class="art${pack.price/pack.grams===bestRate?' best':''}" style="--tint:${pack.tint}">${pack.photo?`<img src="${pack.photo}" alt="${t.a} ${t.b} ${weight(pack.grams)}" loading="lazy" width="240" height="240">`:pouch(pack,i)}
-        ${pack.price/pack.grams===bestRate?'<span class="value">'+t.lowest+'</span>':''}
+    <article class="pack" id="pack-${pack.grams}" tabindex="-1" aria-labelledby="size${i}">
+      <div class="art${pack.enabled && pack.price/pack.grams===bestRate?' best':''}" style="--tint:${pack.tint}">${pack.photo?`<img src="${pack.photo}" alt="${t.a} ${t.b} ${weight(pack.grams)}" loading="lazy" width="240" height="240">`:pouch(pack,i)}
+        ${pack.enabled && pack.price/pack.grams===bestRate?'<span class="value">'+t.lowest+'</span>':''}
       </div>
       <div class="info"><h3>${t.names[i]}</h3>
-        <p><strong>${weight(pack.grams)}</strong> <b>${rupees(pack.price)}</b></p>
+        <p id="size${i}"><strong>${weight(pack.grams)}</strong> <b>${rupees(pack.price)}</b></p>
         <small>${rupees(pack.price*100/pack.grams)} ${t.unit}</small>
         <p class="packDesc">${t.desc[i]}</p>
-        <div class="counter" ${pack.enabled?'':'hidden'}>
+        <div class="counter" id="counter${i}" hidden>
           <button id="minus${i}" aria-label="${t.remove} · ${weight(pack.grams)}">−</button>
-          <output id="count${i}" aria-label="${weight(pack.grams)}">0</output>
+          <span id="count${i}">0</span>
           <button id="plus${i}" aria-label="${t.add} · ${weight(pack.grams)}">+</button>
         </div>
         <div class="purchase" ${pack.enabled?'':'hidden'}>
-          <button class="cta" id="add${i}">${t.addCart}</button>
+          <button class="cta" id="add${i}" aria-label="${t.addCart} · ${weight(pack.grams)}">${t.addCart}</button>
           <a class="cta" id="inCart${i}" href="#cart" hidden>${t.cart} →</a>
-          <a id="buy${i}" href="#shipping">${t.buy}</a>
+          <a id="buy${i}" href="#shipping" aria-label="${t.buy} · ${weight(pack.grams)}">${t.buy}</a>
         </div>
         ${pack.enabled?'':'<strong>'+t.sold+'</strong>'}
         <details><summary>${t.details}</summary><p>${t.care}</p><p>${[config.ingredients,config.allergens].map(v=>v?.[locales.indexOf(lang)]).filter(Boolean).join(' ')||t.r4}</p>
@@ -332,7 +344,7 @@ $('#swap').onclick=()=>{
   $('#cartStatus').textContent='';
   alternative.counts.forEach((n,i)=>qty[i]=n);
   update();
-  $('#continue').focus();
+  $('#checkout').focus();
 };
 $('#continue').onclick=()=>{
   if(!qty.some(Boolean) && !$('#sample').checked)setMethod('ask');
@@ -377,4 +389,14 @@ if(typeof location!=='undefined'){
 const savedLanguage=Store.read('language','en');
 $('#language').value=locales.includes(savedLanguage)?savedLanguage:'en';
 render();
+function refreshSavedCart(){
+  const counts=Store.cart();
+  if(counts.join('|')===savedCart)return;
+  savedCart=counts.join('|');
+  counts.forEach((n,i)=>qty[i]=n);
+  update();
+  $('#cartStatus').textContent=t.cart+' · '+$('#cost').textContent;
+}
+window.addEventListener('storage',e=>{if(!e.key||e.key==='aai.cart')refreshSavedCart()});
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshSavedCart()});
 document.body.classList.remove('loading');

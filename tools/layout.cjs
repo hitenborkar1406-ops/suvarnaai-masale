@@ -14,7 +14,7 @@ const paths=['M3 10 12 3l9 7v11h-6v-7H9v7H3Z','M4 9v12h16V9M2 9l2-6h16l2 6q-2 4-
 function layout(root){
   const url=k=>root+(path[k]??k+'/');
   const list=keys=>keys.map(k=>link(url(k),labels[k],'')).join('');
-  const nav='<nav class="primary">'+list(['shop','kitchen','story','bulk'])+'</nav>';
+  const nav='<nav class="primary" aria-label="Main">'+list(['shop','kitchen','story','bulk'])+'</nav>';
   const bottom='<nav class="dock" aria-label="Mobile">'+['home','shop','cart','contact'].map((k,i)=>`<a href="${url(k)}">${icon(paths[i])}${tr(...labels[k])}</a>`).join('')+'</nav>';
   const footer=`<footer class="siteFoot"><div class="wrap footInner">
     <div><a href="${root}" class="brand"><img width="46" height="46" src="${root}dabba.svg" alt=""><span>SuvarnAai<small>Masale</small></span></a>

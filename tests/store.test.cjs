@@ -19,7 +19,7 @@ test('Discount before shipping, rounded to whole rupees, no stacked or inherited
 });
 test('Pack estimate scales with diners and frequency',()=>{
   const plan=store.plan(4,7,5,1);
-  assert.equal(plan.pack.grams,100);
+  assert.equal(plan.order.items[0].pack.grams,100);
   assert.equal(plan.meals,25);
   assert.equal(plan.cost,4.8);
   assert.equal(store.plan(4,2,5,1),null);
@@ -32,4 +32,29 @@ test('Corrupt cart data and blocked storage are safe',()=>{
   global.localStorage.getItem=()=>'{';
   assert.deepEqual(store.cart(),[0,0,0]);
   delete global.localStorage;
+});
+test('Pack finder covers monthly demand with the cheapest available sizes',()=>{
+  const plan=store.plan(4,14,7,1);
+  assert.equal(plan.monthly,120);
+  assert.equal(plan.order.total,185);
+  assert.equal(plan.order.grams,150);
+  assert.equal(plan.meals,37.5);
+  assert.equal(store.cover(200).total,240);
+  assert.equal(store.cover(201).total,270);
+  assert.equal(store.cover(301).total,390);
+  assert.equal(store.cover(120,store.config.packs.slice(1)).total,240);
+  assert.equal(store.cover(120,[]),null);
+  assert.equal(store.cover(1000000).total,1080000);
+});
+test('Retail estimates match exhaustive pricing across stock combinations',()=>{
+  for(let mask=1;mask<8;mask++){
+    const packs=store.config.packs.map((p,i)=>({...p,enabled:Boolean(mask & (1<<i))}));
+    const min=[0];
+    for(let grams=1;grams<=1200;grams++){
+      min.push(Math.min(...packs.filter(p=>p.enabled).map(p=>p.price+min[Math.max(0,grams-p.grams)])));
+      const offer=store.cover(grams,packs);
+      assert.ok(offer.grams>=grams);
+      assert.equal(offer.total,min[grams]);
+    }
+  }
 });

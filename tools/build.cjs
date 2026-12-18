@@ -47,7 +47,7 @@ function metadata(slug,title,description){
 <meta property="og:site_name" content="SuvarnAai Masale">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
-${base?`<link rel="canonical" href="${escape(url)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(base)}/card.png">`:''}
+${base?`<link rel="canonical" href="${escape(url)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(base)}/card.png"><meta property="og:image:alt" content="SuvarnAai Masale · Nagpur"><meta property="og:image:width" content="1050"><meta property="og:image:height" content="600">`:''}
 <script type="application/ld+json">${schema(slug)}</script>`;
 }
 const css=home.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -69,8 +69,7 @@ const main=Object.entries(slots).reduce((doc,[key,value])=>{
 const sub=layout('../');
 const subHeader=header.replace('<!--navigation-->',sub.nav)
  .replace('href="#"','href="../"').replace('href="#cart"','href="../#cart"')
- .replace('<span class="sr" id="bagLabel"></span>',tr(...labels.cart))
- .replace('<span id="bagCount" aria-live="polite">0</span>','');
+ .replace('<span class="sr" id="bagLabel"></span>','<span class="sr">'+tr(...labels.cart)+'</span>');
 function render(slug,{title,description,body,script}){
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

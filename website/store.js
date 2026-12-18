@@ -53,19 +53,47 @@ const Store = (() => {
     const fee=method==='pickup'?0:method==='delivery'&&integer(rate)?rate:null;
     return {eligible,discount,fee,net:subtotal-discount,total:fee===null?null:subtotal-discount+fee};
   }
+  // Fill a 30-day estimate at the lowest retail price. Bound the search by
+  // weight ratios, not by diners, so even a bulk kitchen needs very few checks.
+  function cover(target,options=config.packs){
+    if(!Number.isFinite(target)||target<=0)return null;
+    const available=options.filter(p=>p.enabled).sort((a,b)=>a.price*b.grams-b.price*a.grams||b.grams-a.grams);
+    const [base,...others]=available;
+    if(!base)return null;
+    const gcd=(a,b)=>b?gcd(b,a%b):a;
+    let best;
+    function search(index,weight,price,items){
+      const pack=others[index];
+      if(!pack || weight>=target){
+        const count=Math.max(0,Math.ceil((target-weight)/base.grams));
+        const total=price+count*base.price,grams=weight+count*base.grams;
+        if(!best || total<best.total || (total===best.total && grams<best.grams)){
+          best={total,grams,items:count?[{pack:base,count},...items]:items};
+        }
+        return;
+      }
+      // At this many packs we could substitute an equal weight of the
+      // lowest unit-price size, so larger quantities never improve the price.
+      const limit=base.grams/gcd(base.grams,pack.grams);
+      for(let n=0;n<limit;n++){
+        search(index+1,weight+n*pack.grams,price+n*pack.price,n?[...items,{pack,count:n}]:items);
+      }
+    }
+    search(0,0,0,[]);
+    return best;
+  }
   function plan(people,meals,uses,grams,business=false){
     if(![people,meals,uses,grams].every(n=>Number.isFinite(n)&&n>0) || uses>meals)return null;
-    const perMeal=people*grams,monthly=perMeal*uses*30/7;
-    const options=config.packs.filter(p=>p.enabled);
-    const pack=options.find(p=>p.grams>=monthly)??options.at(-1);
-    if(!pack)return null;
-    return {monthly,perMeal,pack,count:Math.ceil(monthly/pack.grams),
-      cost:perMeal*pack.price/pack.grams,meals:pack.grams/perMeal,bulk:business || monthly>250};
+    const perMeal=people*grams,monthly=Number((perMeal*uses*30/7).toFixed(8));
+    const order=cover(monthly);
+    if(!order)return null;
+    return {monthly,perMeal,order,cost:perMeal*order.total/order.grams,
+      meals:order.grams/perMeal,bulk:business || monthly>250};
   }
   function shareURL(path=''){
     const base=typeof document!=='undefined' && document.querySelector('link[rel="canonical"]')?.href;
     return base?new URL(path||'.',base).href:'https://wa.me/'+config.phone;
   }
-  return {shareURL,config,digits,phone,pin,validPin,read,save,cart,persist,area,quote,plan};
+  return {shareURL,config,digits,phone,pin,validPin,read,save,cart,persist,area,quote,cover,plan};
 })();
 if(typeof module!=='undefined')module.exports=Store;

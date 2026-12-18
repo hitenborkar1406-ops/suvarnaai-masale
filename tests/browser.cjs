@@ -10,7 +10,8 @@ const widths=[320,375,390,768,1024,1440];
 const languages=['en','hi','mr'];
 const problems=new Set();
 async function run(browser){
-  const page=await browser.newPage({reducedMotion:'reduce'});
+  const context=await browser.newContext({reducedMotion:'reduce'});
+  const page=await context.newPage();
   page.setDefaultTimeout(3500);
   page.on('pageerror',err=>{problems.add(err.message);console.error(err)});
   page.on('response',r=>{if(r.status()>=400)problems.add(r.url())});
@@ -30,6 +31,12 @@ async function run(browser){
   await size(390);
   await go('');
   assert.equal(await page.locator('.pack').count(),3);
+  const origin=await page.evaluate(()=>document.querySelector('link[rel="canonical"]')?.href);
+  if(origin){
+    const packLink=await page.getAttribute('#pack-100 details a','href');
+    assert.ok(new URL(packLink).searchParams.get('text').includes(origin+'#pack-100'));
+    assert.ok(new URL(await page.getAttribute('#refer','href')).searchParams.get('text').includes(origin));
+  }
   if(process.env.SHOTS){
     for(const w of [320,390,1440]){
       await size(w);
@@ -42,7 +49,7 @@ async function run(browser){
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement.className),'guideLink');await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'plus0');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'add0');
   for(let i=0;i<3;i++){
     await click('add'+i);await click('plus'+i);await click('minus'+i);
   }
@@ -55,7 +62,7 @@ async function run(browser){
   await click('delete2');await click('more1');await click('less1');await click('more1');
   assert.equal(await read('cartNet'),'₹305');
   await click('swap');assert.equal(await read('cartNet'),'₹270');
-  await fill('coupon','FAKE');assert.match(await read('couponStatus'),/unavailable/);
+  assert(!await page.isVisible('#coupon'));
   await click('checkout');await click('whatsapp');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'fullName');
   await fill('pin','000000');await click('checkPin');assert.match(await read('pinStatus'),/6-digit/);
@@ -97,7 +104,36 @@ async function run(browser){
   }
   await go('guide/');await lang('en');await fill('uses','17');await page.click('#finder button');
   assert.match(await read('plan'),/exceed/);await fill('uses','4');await page.click('#finder button');assert.match(await read('plan'),/100 g/);
+  assert.equal(await read('bagCount'),'1');
+  await fill('uses','7');
+  assert(!await page.isVisible('#addPlan'));
+  await page.click('#finder button');
+  for(const locale of languages){
+    await lang(locale);
+    assert.match(await read('plan'),/₹185/);
+    assert(await page.isVisible('#addPlan'));
+  }
+  await click('addPlan');
+  await page.waitForURL(base+'#cart');
+  assert.equal(await read('bagCount'),'3');
+  assert.equal(await read('cartNet'),'₹250');
+  assert.equal(await page.getAttribute('.dock [aria-current]','href'),'./#cart');
+  await page.locator('#packLine a').last().click();
+  assert.equal(page.url(),base+'#pack-250');
+  assert.equal(await page.getAttribute('.dock [aria-current]','href'),'./#prices');
+  const other=await page.context().newPage();
+  await other.goto(base+'kitchen/');
+  assert.equal(await other.innerText('#bagCount'),'3');
+  assert.equal(await other.getAttribute('.primary [aria-current]','href'),'../kitchen/');
+  await click('plus0');
+  await other.waitForFunction(()=>document.querySelector('#bagCount').textContent==='4');
+  await other.goto(base);
+  await other.click('#emptyCart');
+  await page.waitForFunction(()=>document.querySelector('#bagCount').textContent==='0');
+  await other.close();
+  await go('guide/');await lang('en');
   await page.selectOption('#audience','business');await page.click('#finder button');
+  assert(!await page.isVisible('#addPlan'));
   assert.equal(await page.getAttribute('#recommended','href'),'../bulk/');
   const [ics]=await Promise.all([page.waitForEvent('download'),page.click('#refill button')]);
   assert.match(fs.readFileSync(await ics.path(),'utf8'),/BEGIN:VALARM/);
@@ -107,6 +143,7 @@ async function run(browser){
   for(const a of await page.locator('details').all()){
     if(await a.getAttribute('open')===null)await a.locator('summary').click();
     assert.match(decodeURIComponent(await a.locator('a.recipeShare').getAttribute('href')),/SuvarnAai/);
+    if(origin)assert.ok(new URL(await a.locator('a.recipeShare').getAttribute('href')).searchParams.get('text').includes(origin+'kitchen/#'+await a.getAttribute('id')));
   }
   await go('');
   for(const detail of await page.locator('.pack details,#faq details').all()){
@@ -169,7 +206,7 @@ async function run(browser){
     const body=await response.text()+`
     Object.assign(Store.config,{
       zones:{'440001':{fee:25,eta:['Test estimate','समय','वेळ']}},
-      restrictToZones:true, discounts:{TEST:{minimum:100,percent:10}},referral:'TEST',
+      restrictToZones:true, discounts:{TEST:{minimum:100,percent:10},SPECIAL:{minimum:130,percent:20}},referral:'TEST',
       batches:{'QA-ONLY':{packed:'2030-01-01',bestBefore:'2030-01-02',storage:['Example','उदाहरण','उदाहरण']}}
     });
     Store.config.packs[2].enabled=false;`;
@@ -178,7 +215,14 @@ async function run(browser){
   await isolated.addInitScript(()=>window.open=url=>{window.draft=url});
   await isolated.goto(base+'?ref=TEST');
   assert(!await isolated.isVisible('#add2'));
+  await isolated.click('#add0');await isolated.click('#plus0');
+  assert.match(await isolated.innerText('#swap'),/₹9/);
+  await isolated.fill('#coupon','SPECIAL');
+  assert(!await isolated.isVisible('#saving'));
+  await isolated.click('#emptyCart');
   await isolated.click('#buy1');
+  await isolated.fill('#coupon','FAKE');assert.match(await isolated.innerText('#couponStatus'),/unavailable/);
+  await isolated.fill('#coupon','TEST');
   assert.equal(await isolated.innerText('#cartNet'),'₹108');
   for(const [key,val] of Object.entries({fullName:'QA',mobile:'9000000000',street:'Example',area:'Example',pin:'400001'}))await isolated.fill('#'+key,val);
   await isolated.click('#whatsapp');
